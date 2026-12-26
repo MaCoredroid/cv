@@ -1,0 +1,185 @@
+:root {
+  --ink: #292923;
+  --muted: #645f54;
+  --accent: #944732;
+  --line: #d9d2c4;
+  --paper: #f5f2e9;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  font:
+    14px/1.5 "DM Sans",
+    Arial,
+    sans-serif;
+  color: var(--ink);
+}
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+.toolbar {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: center;
+  padding: 17px;
+  flex-wrap: wrap;
+}
+.toolbar button {
+  font: inherit;
+  background: var(--accent);
+  color: white;
+  border: 0;
+  padding: 8px 13px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.resume {
+  max-width: 940px;
+  margin: 0 auto 48px;
+  background: #fffdf8;
+  padding: 42px 54px;
+  box-shadow: 0 8px 28px #29292314;
+}
+.resume h1 {
+  font:
+    500 53px/1.05 Newsreader,
+    Georgia,
+    serif;
+  letter-spacing: -0.035em;
+  margin: 0 0 5px;
+}
+.role {
+  font-weight: 600;
+  color: var(--accent);
+  margin: 5px 0;
+}
+.contacts {
+  font-size: 13px;
+  margin: 8px 0 14px;
+}
+.resume section {
+  border-top: 1px solid var(--line);
+  margin-top: 22px;
+  padding-top: 12px;
+}
+.resume h2 {
+  font:
+    500 30px/1.1 Newsreader,
+    Georgia,
+    serif;
+  margin: 0 0 4px;
+}
+.resume-subtitle {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+.resume article {
+  margin: 14px 0 19px;
+  break-inside: avoid;
+}
+.resume-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+.resume-title h3 {
+  font-size: 16px;
+  margin: 0;
+  color: var(--accent);
+}
+.resume-title span {
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.resume p {
+  margin: 5px 0;
+}
+.resume ul {
+  padding-left: 19px;
+  margin: 5px 0;
+}
+.resume li {
+  margin-bottom: 5px;
+}
+.resume-links {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+.resume-links a {
+  font-weight: 500;
+}
+@media (max-width: 600px) {
+  .resume {
+    padding: 24px 18px;
+  }
+  .resume h1 {
+    font-size: 39px;
+  }
+  .resume-title {
+    flex-wrap: wrap;
+    gap: 2px;
+  }
+}
+@page {
+  size: letter;
+  margin: 0.55in 0.65in;
+}
+@media print {
+  body {
+    background: white;
+    font-size: 10pt;
+    line-height: 1.4;
+  }
+  .toolbar {
+    display: none;
+  }
+  .resume {
+    padding: 0;
+    box-shadow: none;
+    max-width: none;
+    background: white;
+    margin: 0;
+  }
+  .resume h1 {
+    font-size: 34pt;
+  }
+  .resume h2 {
+    font-size: 19pt;
+  }
+  .resume h3 {
+    font-size: 12pt;
+  }
+  .resume article {
+    margin: 10px 0 12px;
+    break-inside: avoid;
+  }
+  .resume section {
+    margin-top: 14px;
+    padding-top: 9px;
+  }
+  .resume-subtitle,
+  .resume-links,
+  .resume-title span,
+  .contacts {
+    font-size: 9pt;
+  }
+  .resume li {
+    margin-bottom: 3px;
+  }
+  a {
+    color: var(--accent);
+  }
+}

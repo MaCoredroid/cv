@@ -1,214 +1,919 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Zhiyuan (Mark) Ma — Applied AI &amp; LLM Inference Systems</title>
-<meta name="description" content="Zhiyuan (Mark) Ma — Applied AI at Scale AI. Enterprise GenAI agents, verified financial AI, and independent LLM inference-systems research: served tree speculative decoding, custom Triton/CUDA kernels, agentic benchmarks.">
-<meta property="og:title" content="Zhiyuan (Mark) Ma — Applied AI &amp; LLM Inference Systems">
-<meta property="og:description" content="Enterprise GenAI agents where correctness is owned by code, and an independent LLM inference-systems research program: a first-author preprint, custom GPU kernels, a 3.04× decode speedup.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://mark-ma-sf.github.io/">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
-<style>
-:root{
-  --bg:#fbfaf8; --fg:#16151a; --muted:#6b6862; --line:#e3e0d9;
-  --accent:#8a3d1f; --card:#fffefc; --code:#f2efe9;
-}
-@media (prefers-color-scheme: dark){
-  :root{ --bg:#121114; --fg:#eeece8; --muted:#a29d96; --line:#2b2930;
-         --accent:#e8a87c; --card:#1a181d; --code:#1f1d23; }
-}
-*{box-sizing:border-box}
-body{
-  margin:0; background:var(--bg); color:var(--fg);
-  font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
-  -webkit-font-smoothing:antialiased;
-}
-.wrap{max-width:820px;margin:0 auto;padding:0 24px}
-a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent}
-a:hover{border-bottom-color:currentColor}
-
-header{padding:72px 0 40px;border-bottom:1px solid var(--line)}
-h1{font-size:clamp(30px,5vw,42px);line-height:1.12;margin:0 0 10px;letter-spacing:-.02em;font-weight:700}
-.role{font-size:clamp(16px,2.4vw,19px);color:var(--muted);margin:0 0 22px;line-height:1.5}
-.role strong{color:var(--fg);font-weight:600}
-.links{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:8px}
-.links a{
-  display:inline-block;padding:7px 14px;border:1px solid var(--line);border-radius:999px;
-  font-size:14px;color:var(--fg);background:var(--card);border-bottom:1px solid var(--line);
-}
-.links a:hover{border-color:var(--accent);color:var(--accent)}
-.links a.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
-.links a.primary:hover{opacity:.9;color:#fff}
-
-section{padding:44px 0;border-bottom:1px solid var(--line)}
-h2{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 20px;font-weight:600}
-h3{font-size:18px;margin:0 0 6px;font-weight:650;letter-spacing:-.01em}
-p{margin:0 0 14px}
-.lede{font-size:17px}
-
-.item{margin-bottom:30px}
-.item:last-child{margin-bottom:0}
-.meta{font-size:14px;color:var(--muted);margin:0 0 10px}
-ul{margin:10px 0 0;padding-left:18px}
-li{margin-bottom:7px}
-code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.88em;
-     font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
-.card h3{font-size:16px}
-.card p{font-size:14.5px;color:var(--muted);margin:0}
-
-.vols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px 18px;margin-top:14px}
-.vols a{font-size:14.5px;display:block;padding:3px 0}
-.num{font-variant-numeric:tabular-nums;font-weight:650;color:var(--fg)}
-
-footer{padding:36px 0 60px;font-size:14px;color:var(--muted)}
-footer a{color:var(--muted)}
-</style>
-</head>
-<body>
-<div class="wrap">
-
-<header>
-  <h1>Zhiyuan&nbsp;(Mark)&nbsp;Ma</h1>
-  <p class="role">
-    <strong>Applied AI at Scale AI.</strong> I build production GenAI systems where correctness is
-    owned by code — and run an independent LLM inference-systems research program on one desktop GPU.
-  </p>
-  <div class="links">
-    <a class="primary" href="resume.html">Resume</a>
-    <a href="Zhiyuan_Ma_Resume.pdf">Resume (PDF)</a>
-    <a href="https://macoredroid.github.io/Lumo_FlyWheel/">Lumo FlyWheel research</a>
-    <a href="https://github.com/MaCoredroid">GitHub</a>
-    <a href="https://linkedin.com/in/zhiyuanmatech">LinkedIn</a>
-  </div>
-</header>
-
-<section>
-  <h2>Now</h2>
-  <p class="lede">
-    At <strong>Scale AI (Applied AI)</strong> I design enterprise agents for finance workflows where a
-    wrong number moves real money. The current one reconstructs disputed invoices into a single cited
-    assessment — every dollar figure exists only as a formula over cited source cells, independently
-    recomputed by a verifier before any human sees it, behind zero-defect hard controls and a
-    frozen-cohort evaluation ladder. I also own the open-weight model program: serving cost estimation,
-    ablation sweeps, cross-harness evals, customer-environment deployment and throughput, and
-    post-training to close the gap to frontier models.
-  </p>
-</section>
-
-<section>
-  <h2>Research — Lumo FlyWheel</h2>
-  <p>
-    A solo program on a single <strong>NVIDIA DGX Spark (GB10)</strong>: vLLM internals, speculative
-    decoding, custom GPU kernels, and an agentic-coding benchmark. Everything below is measured, and
-    every volume ships a failure museum of the hypotheses that didn't survive.
-  </p>
-
-  <div class="item" style="margin-top:22px">
-    <h3><a href="https://macoredroid.github.io/Lumo_FlyWheel/gdn-tree-scan.html">GDN Tree-Scan: Served Tree Verification for Recurrent-Hybrid Language Models</a></h3>
-    <p class="meta">First-author systems preprint · 2026</p>
-    <p>
-      The first public served vLLM tree-speculative-decoding verifier for a Gated-DeltaNet hybrid
-      (Qwen3.6-27B FP8, 48 recurrent + 16 attention layers): a verifier contract combining attention
-      ancestry, path-local recurrent-state lineage, SpecInfer-style residual commitment, and
-      accepted-chain-only durable state publication — <span class="num">+27%</span> token-weighted
-      decode throughput in the paper's clean B=1 scope, lossless within the model's own
-      recurrent-oracle equivalence floor.
-    </p>
-  </div>
-
-  <div class="grid" style="margin-top:26px">
-    <div class="card">
-      <h3><span class="num">3.04×</span> decode speedup</h3>
-      <p>On a 27B coding agent via harness-coupled speculative decoding; 132-cell ablations, with published retractions when effects failed to replicate.</p>
-    </div>
-    <div class="card">
-      <h3>Custom GPU kernel stack</h3>
-      <p>Forked FlashAttention-2 tree-bias decode kernel, branch-local Triton GDN tree-scan/replay, device-side multidraft committer — CUDA-graph-capturable, proven byte-identical to reference.</p>
-    </div>
-    <div class="card">
-      <h3>CNB-55 benchmark</h3>
-      <p>11 tracks / 55 families / 275 variants of agentic coding tasks, with 3-layer deterministic graders, calibration loop, and contamination controls.</p>
-    </div>
-  </div>
-
-  <p style="margin-top:26px;font-size:14px;color:var(--muted)">Published volumes</p>
-  <div class="vols">
-    <a href="https://macoredroid.github.io/Lumo_FlyWheel/">I — Codex-harness-coupled speculative decoding</a>
-    <a href="https://macoredroid.github.io/Lumo_FlyWheel/round-f.html">II — The reversal: the Gated-DeltaNet wall</a>
-    <a href="https://macoredroid.github.io/Lumo_FlyWheel/gdn-tree-scan.html">III — Lossless-within-floor GDN tree-scan</a>
-    <a href="https://macoredroid.github.io/Lumo_FlyWheel/gdn-prefix-cache.html">IV — Bit-exact prefix caching</a>
-    <a href="https://macoredroid.github.io/Lumo_FlyWheel/stateless-tree.html">V — Stateless tree speculative decoding</a>
-    <a href="https://macoredroid.github.io/Lumo_FlyWheel/spine-reorder.html">VI — One bit in the last place</a>
-    <a href="https://macoredroid.github.io/Lumo_FlyWheel/keep-or-replay.html">VII — Keep or replay</a>
-  </div>
-</section>
-
-<section>
-  <h2>Before</h2>
-
-  <div class="item">
-    <h3>Amazon — AWS Healthcare AI</h3>
-    <p class="meta">Software Engineer · Jul 2025 – Jul 2026</p>
-    <ul>
-      <li>Ontology-enriched patient knowledge layer (ICD-10, SNOMED CT, RxNorm, LOINC) compressing multi-million-token records into a navigable, per-claim-cited index.</li>
-      <li>HCC-suspecting pipeline with deterministic safety gates and CMS-mapped, citation-backed outputs — recall 1.0 on eval, zero unsupported codes.</li>
-      <li>Four-layer PHI de-identification pipeline — ~95% of manual review eliminated, validated by clinician red-team re-identification.</li>
-      <li>End-to-end clinical summarization agent with hallucination judging and a clinician-feedback flywheel.</li>
-    </ul>
-  </div>
-
-  <div class="item">
-    <h3>Salesforce — Agentforce</h3>
-    <p class="meta">Software Engineer · May 2023 – Jul 2025</p>
-    <ul>
-      <li>First-wave developer of insurance domain agents; designed the agent-facing API layer so the model assembles but never computes.</li>
-      <li>Two proposals went platform-wide: invocation-location scoping (candidate pool ~200 → 4-5) and chain-of-thought tracing on the agent router.</li>
-      <li>Task success <span class="num">82% → 94%</span>; user-visible failures <span class="num">−55%</span>; p95 latency <span class="num">−22%</span>; LLM spend <span class="num">−25%</span>.</li>
-    </ul>
-  </div>
-
-  <div class="item">
-    <h3>LawPorter — Founding Engineer</h3>
-    <p class="meta">Sep 2019 – Jun 2021</p>
-    <ul>
-      <li>Led 5 engineers building a Kubernetes bankruptcy SaaS: 1K+ companies, 50K+ claims, 22K creditors, 99.99% uptime.</li>
-      <li>Cut support MTTR 85% (5 h → 40 min) with Elastic/Fluentd observability.</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <h2>Other work</h2>
-  <div class="grid">
-    <div class="card">
-      <h3><a href="https://ai.stock.lumorik.com/">AlphaPolicy</a></h3>
-      <p>Probabilistic alpha model + learned portfolio policy in PyTorch — distributional forecasting, cross-sectional Transformer allocation, explicit leakage controls.</p>
-    </div>
-    <div class="card">
-      <h3><a href="https://ai.tutor.lumorik.com/">Lumorik</a></h3>
-      <p>Full-stack AI tutor: goal-to-plan curricula, RAG over your PDFs with page-linked citations, realtime voice sessions and an AI interviewer.</p>
-    </div>
-    <div class="card">
-      <h3>LumoOmni</h3>
-      <p>Staged research build toward an omni-modal model from a text backbone, with ablation-first promotion gates and metric-based regression checks.</p>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <p>
-    <a href="mailto:zhiyuanma0520@gmail.com">zhiyuanma0520@gmail.com</a> ·
-    <a href="https://github.com/MaCoredroid">github.com/MaCoredroid</a> ·
-    <a href="https://linkedin.com/in/zhiyuanmatech">linkedin.com/in/zhiyuanmatech</a>
-  </p>
-  <p>San Francisco Bay Area</p>
-</footer>
-
-</div>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Zhiyuan (Mark) Ma — LLM post-training, reinforcement learning, synthetic data and distributed training systems. Experience, research and publications."
+    />
+    <meta
+      property="og:title"
+      content="Zhiyuan (Mark) Ma — Applied AI &amp; Independent Research"
+    />
+    <meta
+      property="og:description"
+      content="Post-training, human-in-the-loop data curation, agent evaluation and inference systems."
+    />
+    <meta property="og:url" content="https://macoredroid.github.io/cv/" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' rx='17' fill='%23bb6247'/%3E%3Ctext x='40' y='57' font-family='Georgia' font-size='48' fill='%23fffdf7' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <title>Zhiyuan (Mark) Ma — Applied AI &amp; Independent Research</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="portfolio.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="nav-inner">
+        <a class="wordmark" href="#top" aria-label="Home"
+          >Mark Ma<span>.</span></a
+        >
+        <nav aria-label="Main navigation">
+          <a href="#experience">Experience</a><a href="#research">Research</a
+          ><a href="#earlier">Career</a><a href="#projects">Projects</a>
+        </nav>
+        <a class="nav-cta" href="resume.html"
+          >Résumé <span aria-hidden="true">↗</span></a
+        >
+      </div>
+    </header>
+    <main class="layout">
+      <section class="hero" id="top">
+        <div class="hero-left">
+          <p class="eyebrow">
+            <span class="status-dot"></span> Applied AI · Independent research
+          </p>
+          <h1>
+            Making models<br />
+            <em>learn</em> reliably.
+          </h1>
+          <p class="hero-intro">
+            I’m <strong>Zhiyuan (Mark) Ma</strong>, a software engineer at Scale
+            AI working across LLM post-training, reinforcement learning,
+            synthetic data and distributed training systems.
+          </p>
+          <p class="hero-secondary">
+            My independent research explores how coding models acquire
+            capabilities, what makes a teacher useful, and how to verify the
+            systems behind inference and learning.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#research"
+              >Explore research <span aria-hidden="true">↓</span></a
+            ><a class="button secondary" href="Zhiyuan_Ma_Resume.pdf"
+              >Download résumé <span aria-hidden="true">↗</span></a
+            >
+          </div>
+          <div class="social">
+            <a href="https://linkedin.com/in/zhiyuanmatech">LinkedIn ↗</a
+            ><a href="https://github.com/MaCoredroid">GitHub ↗</a
+            ><a href="mailto:zhiyuanma0520@gmail.com">Email ↗</a>
+          </div>
+        </div>
+        <aside class="hero-right" aria-label="Research and engineering focus">
+          <p class="label">A learning pipeline</p>
+          <h2>From evidence<br />to improvement.</h2>
+          <div class="pipeline">
+            <div>
+              <i>01</i
+              ><span
+                ><b>Generate</b><small>Oracle-labeled scenarios</small></span
+              >
+            </div>
+            <div>
+              <i>02</i
+              ><span
+                ><b>Calibrate</b><small>Compare reasoning models</small></span
+              >
+            </div>
+            <div>
+              <i>03</i
+              ><span
+                ><b>Curate</b
+                ><small>Human review &amp; trace analysis</small></span
+              >
+            </div>
+            <div>
+              <i>04</i
+              ><span
+                ><b>Train &amp; evaluate</b
+                ><small>Verifiable long-horizon learning</small></span
+              >
+            </div>
+          </div>
+          <a href="#synthetic-data" class="pipeline-link"
+            >See the synthetic-data work <span aria-hidden="true">↘</span></a
+          >
+        </aside>
+      </section>
+      <section class="spotlights" aria-label="Selected public research results">
+        <a
+          href="https://labs.scale.com/papers/build-once-ask-many-how-a-small-model-beat-afrontier-model-at-1of-the-cost"
+          ><span>Scale Labs · Document QA</span><strong>63 / 200</strong>
+          <p>
+            Full passes with reusable evidence, versus 32 with the same model’s
+            standard tools.
+          </p>
+          <i>Read the paper ↗</i></a
+        ><a href="https://macoredroid.github.io/collective-intelligence/"
+          ><span>Independent · Coding RL</span><strong>6.22 → 12.22</strong>
+          <p>
+            FrontierCS Avg@5 across 172 problems in a controlled GRPO
+            experiment.
+          </p>
+          <i>Explore the series ↗</i></a
+        ><a
+          href="https://macoredroid.github.io/Lumo_FlyWheel/gdn-tree-scan.html"
+          ><span>Independent · Inference</span><strong>+27%</strong>
+          <p>
+            Token-weighted decode throughput for a recurrent-hybrid tree
+            verifier in clean B=1 scope.
+          </p>
+          <i>Read the preprint ↗</i></a
+        >
+      </section>
+      <div class="explorer" id="explore">
+        <div class="search-wrap">
+          <label for="search">Explore the portfolio</label
+          ><input
+            type="search"
+            id="search"
+            placeholder="Find a topic, method, or project…"
+            autocomplete="off"
+          />
+        </div>
+        <div class="filters" aria-label="Filter work">
+          <button data-filter="all" aria-pressed="true">All work</button
+          ><button data-filter="training" aria-pressed="false">
+            Post-training</button
+          ><button data-filter="data" aria-pressed="false">
+            Synthetic data</button
+          ><button data-filter="evaluation" aria-pressed="false">
+            Evaluation</button
+          ><button data-filter="systems" aria-pressed="false">Systems</button>
+        </div>
+        <p id="result-count" class="result-count" aria-live="polite"></p>
+      </div>
+      <section class="section" id="experience">
+        <div class="section-heading">
+          <p class="eyebrow">Experience</p>
+          <h2>Scale AI</h2>
+          <p>Software Engineer, Agents · July 2026–present</p>
+        </div>
+        <div class="cards">
+          <article class="work-card" data-category="evaluation">
+            <div class="card-kicker">
+              <span>Research · Document QA</span><span>Scale AI · 2026</span>
+            </div>
+            <h3>Build Once, Ask Many</h3>
+            <p class="card-summary">
+              A first-author Scale Labs preprint on reusable evidence
+              preparation for long-horizon document question answering.
+            </p>
+            <details>
+              <summary>
+                Explore the work <span class="plus" aria-hidden="true"></span>
+              </summary>
+              <div class="detail-body">
+                <p>
+                  With Sara Bolouki and Darsh Khandelwal, developed a
+                  collection-level preparation pipeline combining structured
+                  facts, source-grounded evidence, indexed search and read-only
+                  tools. Evaluated under fixed-model, fixed-harness comparisons
+                  and ablations on Harvey LAB.
+                </p>
+                <p>
+                  On 200 held-out tasks, GPT-6 Luna achieved 63 full passes with
+                  the pipeline versus 32 with its standard tools and 48 for
+                  GPT-5.6 Sol with standard tools. Model cost per question was
+                  $0.030 versus $2.51 for Sol, after the one-time build. The
+                  result is specific to this benchmark and cost excludes
+                  preprocessing.
+                </p>
+              </div>
+            </details>
+            <div class="card-links">
+              <a
+                href="https://labs.scale.com/papers/build-once-ask-many-how-a-small-model-beat-afrontier-model-at-1of-the-cost"
+                >Scale Labs paper <span aria-hidden="true">↗</span></a
+              ><a href="https://scale.com/blog/scale-at-gtc-dc"
+                >Scale GTC DC overview <span aria-hidden="true">↗</span></a
+              >
+            </div>
+          </article>
+          <article class="work-card" data-category="data" id="synthetic-data">
+            <div class="card-kicker">
+              <span>Data curation · Benchmark design</span
+              ><span>Scale AI · 2026</span>
+            </div>
+            <h3>Human-in-the-loop synthetic data</h3>
+            <p class="card-summary">
+              Designed a full synthetic-data pipeline that turns calibrated
+              benchmark scenarios into curated training examples for
+              long-horizon tool-using agents.
+            </p>
+            <details>
+              <summary>
+                Explore the work <span class="plus" aria-hidden="true"></span>
+              </summary>
+              <div class="detail-body">
+                <p>
+                  Develop oracle-labeled multi-document worlds, deterministic
+                  answer and outcome verifiers, minimal pairs, decoys, and
+                  document rendering with read-back validation. Build
+                  reproducible benchmarks across distinct reasoning capabilities
+                  rather than collecting undifferentiated trajectories.
+                </p>
+                <p>
+                  Calibrate difficulty through comparisons across models and
+                  reasoning strengths. Review their traces and mistakes with
+                  humans, identify meaningful reasoning and tool-use failure
+                  modes, refine scenario generators and rubrics, then repeat the
+                  evaluation and curation cycle.
+                </p>
+                <p>
+                  Use a resumable workflow with tool-enabled generation workers,
+                  deterministic checks, bounded execution and cached rendering.
+                  Freeze disjoint training, evaluation and held-out sets at the
+                  scenario level, then convert curated examples into
+                  long-horizon, outcome-verifiable training environments.
+                </p>
+              </div>
+            </details>
+          </article>
+          <article class="work-card" data-category="training">
+            <div class="card-kicker">
+              <span>Post-training · Long-horizon tasks</span
+              ><span>Scale AI · 2026</span>
+            </div>
+            <h3>Multimodal agent reinforcement learning</h3>
+            <p class="card-summary">
+              Multi-turn visual and document-agent RL for complex reconciliation
+              and diligence workflows.
+            </p>
+            <details>
+              <summary>
+                Explore the work <span class="plus" aria-hidden="true"></span>
+              </summary>
+              <div class="detail-body">
+                <p>
+                  Design LoRA SFT and multi-turn GRPO/GSPO experiments using
+                  executable outcome rewards, bounded partial credit and frozen
+                  vision encoders. Compare image and OCR paths, perform
+                  matched-harness checkpoint evaluations, and investigate
+                  reasoning budgets and reward sparsity.
+                </p>
+                <p>
+                  Analyze paired trajectories to distinguish document discovery,
+                  evidence interpretation, pricing, and valid deliverable
+                  failures. Use held-out evaluations and checkpoint-level
+                  diagnostics to identify regression and generalization limits.
+                </p>
+              </div>
+            </details>
+          </article>
+          <article class="work-card" data-category="training">
+            <div class="card-kicker">
+              <span>Post-training · Model evaluation</span
+              ><span>Scale AI · 2026</span>
+            </div>
+            <h3>Open-weight adaptation and safety</h3>
+            <p class="card-summary">
+              Enterprise agent adaptation and evaluation, including
+              contributions to Scale’s publicly announced NVIDIA collaboration.
+            </p>
+            <details>
+              <summary>
+                Explore the work <span class="plus" aria-hidden="true"></span>
+              </summary>
+              <div class="detail-body">
+                <p>
+                  Contributed to open-weight model adaptation and safety
+                  post-training workstreams using architecture-aware LoRA,
+                  synthetic data, supervised fine-tuning, verifiable rewards and
+                  matched evaluation. Explored extraction, guardrails,
+                  abstention, model overreliance and efficient reasoning.
+                </p>
+                <p>
+                  Scale published controlled synthetic CRM extraction results of
+                  76.1% to 93.8%. For its Bolt safety post-training work, Scale
+                  reported inappropriate profiling refusal rising from 8% to 59%
+                  and resistance to off-task instructions from 47% to 93%. These
+                  are published team results in their respective evaluation
+                  settings.
+                </p>
+              </div>
+            </details>
+            <div class="card-links">
+              <a
+                href="https://scale.com/blog/hardening-nemotron-at-the-model-layer"
+                >Scale safety research <span aria-hidden="true">↗</span></a
+              ><a
+                href="https://scale.com/blog/building-a-real-time-copilot-for-global-insurance-company"
+                >CRM evaluation <span aria-hidden="true">↗</span></a
+              ><a href="https://scale.com/blog/scale-partners-with-nvidia"
+                >NVIDIA collaboration <span aria-hidden="true">↗</span></a
+              ><a href="https://blogs.nvidia.com/blog/nemotron-3-5-super-vl/"
+                >NVIDIA launch article <span aria-hidden="true">↗</span></a
+              >
+            </div>
+          </article>
+          <article class="work-card" data-category="systems">
+            <div class="card-kicker">
+              <span>Systems · Training correctness</span
+              ><span>Scale AI · 2026</span>
+            </div>
+            <h3>Distributed RL and rollout systems</h3>
+            <p class="card-summary">
+              Build and debug the training, rollout and serving stack behind
+              long-context RL experiments.
+            </p>
+            <details>
+              <summary>
+                Explore the work <span class="plus" aria-hidden="true"></span>
+              </summary>
+              <div class="detail-body">
+                <p>
+                  Work across SkyRL, NeMo RL, Automodel, Megatron and vLLM on
+                  multimodal input transport, frozen-vision consistency, expert
+                  routing, trainer–rollout log-probability parity,
+                  context/expert parallelism and long-context memory.
+                </p>
+                <p>
+                  Prototype disaggregated and asynchronous rollout/trainer
+                  execution with prompt-group streaming, policy-version
+                  tracking, recovery and numerical validation. Engineer weight
+                  synchronization, wrapper-aware LoRA merging, chunked
+                  log-probability computation, failure isolation and checkpoint
+                  recovery.
+                </p>
+                <p>
+                  Contributed upstream framework patches and proposals for
+                  numerical correctness, long-context memory, reasoning budgets,
+                  streaming rollouts and resume behavior.
+                </p>
+              </div>
+            </details>
+            <div class="card-links">
+              <a
+                href="https://github.com/search?q=is%3Apr+author%3Azhiyuanma-agents&amp;type=pullrequests"
+                >Upstream pull requests <span aria-hidden="true">↗</span></a
+              >
+            </div>
+          </article>
+          <article class="work-card" data-category="evaluation">
+            <div class="card-kicker">
+              <span>Evaluation · Reliability</span><span>Scale AI · 2026</span>
+            </div>
+            <h3>Agentic evaluation and experiment design</h3>
+            <p class="card-summary">
+              Build controlled evaluations to distinguish model capability,
+              harness effects and operational failures.
+            </p>
+            <details>
+              <summary>
+                Explore the work <span class="plus" aria-hidden="true"></span>
+              </summary>
+              <div class="detail-body">
+                <p>
+                  Design frozen held-out tests, multi-attempt pass metrics,
+                  paired statistical comparisons, architecture and harness
+                  ablations, and trace-level error attribution. Compare frontier
+                  and open-weight models under matched reasoning budgets and
+                  tool access.
+                </p>
+                <p>
+                  Improve tool usability with paged outputs, structured document
+                  navigation, visible context limits and startup validation.
+                  Diagnose model failures separately from stale policy weights,
+                  broken tools, context exhaustion and serving errors.
+                </p>
+              </div>
+            </details>
+          </article>
+          <article class="work-card" data-category="evaluation">
+            <div class="card-kicker">
+              <span>Applied AI · Verified workflows</span
+              ><span>Scale AI · 2026</span>
+            </div>
+            <h3>Evidence-grounded financial agents</h3>
+            <p class="card-summary">
+              Read-only enterprise financial workflows where every material
+              claim must be traceable to evidence.
+            </p>
+            <details>
+              <summary>
+                Explore the work <span class="plus" aria-hidden="true"></span>
+              </summary>
+              <div class="detail-body">
+                <p>
+                  Designed invoice reconciliation and evidence reconstruction
+                  workflows using deterministic selection, cited source records,
+                  bounded read-only tools, and machine-verifiable arithmetic.
+                  Independent validators recompute financial claims before human
+                  review.
+                </p>
+                <p>
+                  Developed evaluation and release-gate designs covering
+                  evidence recall, citation integrity, numerical correctness,
+                  abstention, and expert review. Built durable orchestration
+                  with Temporal, BigQuery, Pub/Sub and GCP.
+                </p>
+              </div>
+            </details>
+          </article>
+        </div>
+      </section>
+      <section class="section" id="research">
+        <div class="section-heading">
+          <p class="eyebrow">Independent research</p>
+          <h2>Research &amp; publications</h2>
+          <p>Training, inference and interpretability</p>
+        </div>
+        <div class="cards">
+          <article class="work-card" data-category="training">
+            <div class="card-kicker">
+              <span>Preprint · Teacher selection</span
+              ><span>Independent · Nov 2026</span>
+            </div>
+            <h3>Proximity over Strength in On-Policy Distillation</h3>
+            <p class="card-summary">
+              Matched teacher swaps in code and math ask when a student benefits
+              from a teacher it can imitate.
+            </p>
+            <details>
+              <summary>
+                Explore the work <span class="plus" aria-hidden="true"></span>
+              </summary>
+              <div class="detail-body">
+                <p>
+                  On 172 programming problems, a future-self teacher derived
+                  through RL improved the student from 7.10 to 13.55, while two
+                  higher-scoring teachers yielded scores below 4. A prospective
+                  math comparison favored the future-self teacher by seven
+                  percentage points.
+                </p>
+                <p>
+                  The experiments support teacher proximity as a useful
+                  hypothesis; proximity and shared model lineage remain
+                  confounded.
+                </p>
+              </div>
+            </details>
+            <div class="card-links">
+              <a href="https://arxiv.org/abs/2611.38593"
+                >arXiv:2611.38593 <span aria-hidden="true">↗</span></a
+              >
+            </div>
+          </article>
+          <article class="work-card" data-category="training">
+            <div class="card-kicker">
+              <span>Research series · Coding-model RL</span
+              ><span>Independent · Oct 2026–present</span>
+            </div>
+            <h3>The Harness Is Part of the Model</h3>
+            <p class="card-summary">
+              A 13-part independent research program about what coding models
+              learn through post-training, and what remains difficult.
+            </p>
+            <details>
+              <summary>
+                Explore the work <span class="plus" aria-hidden="true"></span>
+              </summary>
+              <div class="detail-body">
+                <p>
+                  Trained Qwen3.5-9B with GRPO and executable rewards. Across
+                  172 FrontierCS problems, Avg@5 rose 6.22 to 12.22 (paired gain
+                  +6.00; 95% bootstrap CI [4.00, 8.33]). Compilation improved
+                  and budget exhaustion fell; distinguish reliability from new
+                  algorithmic search capability.
+                </p>
+                <p>
+                  Investigate teacher-assisted SFT, on-policy distillation,
+                  bounded teacher interventions, score-blind semantic judgments
+                  with tier-shaped credit, and multi-agent collaboration.
+                  Matched solo/team trials did not establish a team improvement.
+                </p>
+                <p>
+                  Investigate prefix annealing by gradually removing
+                  teacher-written solution prefixes. In an early published
+                  coding run, the student recovered roughly half the 27B
+                  teacher’s score advantage when solving unaided. Engineer
+                  original-token-ID training, speculative rollouts, cache-aware
+                  admission and memory-constrained long-context MoE adaptation.
+                  Publish measured outcomes, controls, and unresolved questions.
+                </p>
+              </div>
+            </details>
+            <div class="card-links">
+              <a href="https://macoredroid.github.io/collective-intelligence/"
+                >All 13 essays <span aria-hidden="true">↗</span></a
+              ><a
+                href="https://macoredroid.github.io/collective-intelligence/part-12/"
+                >Part 12 <span aria-hidden="true">↗</span></a
+              ><a
+                href="https://macoredroid.github.io/collective-intelligence/part-13/"
+                >Part 13 <span aria-hidden="true">↗</span></a
+              >
+            </div>
+          </article>
+          <article class="work-card" data-category="training">
+            <div class="card-kicker">
+              <span>Research · Interventions</span
+              ><span>Independent · Dec 2026</span>
+            </div>
+            <h3>Closed-form editing and agent cooperation</h3>
+            <p class="card-summary">
+              Experimental studies of targeted model editing, behavioral
+              transfer and agent teams.
+            </p>
+            <details>
+              <summary>
+                Explore the work <span class="plus" aria-hidden="true"></span>
+              </summary>
+              <div class="detail-body">
+                <p>
+                  Published evidence of bounded selective refusal in a 9B model
+                  and transfer to 27B. Coding results remained close to random
+                  controls, document recall was weak, and tested agent swarms
+                  did not establish a search advantage.
+                </p>
+                <p>
+                  Use controlled task families, held-out instances and
+                  qualification checks to characterize where interventions do
+                  and do not generalize.
+                </p>
+              </div>
+            </details>
+            <div class="card-links">
+              <a
+                href="https://macoredroid.github.io/collective-intelligence/part-12/"
+                >Part 12 <span aria-hidden="true">↗</span></a
+              ><a
+                href="https://macoredroid.github.io/collective-intelligence/part-13/"
+                >Part 13 <span aria-hidden="true">↗</span></a
+              >
+            </div>
+          </article>
+          <article class="work-card" data-category="systems">
+            <div class="card-kicker">
+              <span>Systems preprint · GPU kernels</span
+              ><span>Independent · Apr–Jul 2026</span>
+            </div>
+            <h3>Lumo FlyWheel</h3>
+            <p class="card-summary">
+              A single-GPU research program on inference correctness, tree
+              speculative decoding and coding-agent benchmarks.
+            </p>
+            <details>
+              <summary>
+                Explore the work <span class="plus" aria-hidden="true"></span>
+              </summary>
+              <div class="detail-body">
+                <p>
+                  First-author GDN Tree-Scan preprint develops served vLLM tree
+                  verification for recurrent-hybrid models using attention
+                  ancestry, recurrent state lineage and accepted-chain-only
+                  state publication. Measured +27% token-weighted decode
+                  throughput in the clean batch-one setting.
+                </p>
+                <p>
+                  Measured 3.04× decode speedup in a particular harness-coupled
+                  speculative-decoding configuration (5.59 to 17.02 tokens/s);
+                  published 132-cell ablations and corrections where prior
+                  effects failed to replicate.
+                </p>
+                <p>
+                  Built FlashAttention tree-bias, Triton GDN tree-scan/replay
+                  and multidraft commitment kernels; derived a tree recurrence,
+                  engineered bit-exact recurrent prefix caching, stateless
+                  trees, and floating-point reduction order fixes. Developed
+                  pinned SWE-bench evaluations, correctness-first auto-research
+                  and telemetry.
+                </p>
+                <p>
+                  Authored CNB-55, an agentic coding benchmark with 11 tracks,
+                  55 families and 275 variants in its design, layered
+                  deterministic graders, difficulty calibration and
+                  contamination controls.
+                </p>
+              </div>
+            </details>
+            <div class="card-links">
+              <a
+                href="https://macoredroid.github.io/Lumo_FlyWheel/gdn-tree-scan.html"
+                >GDN Tree-Scan preprint <span aria-hidden="true">↗</span></a
+              ><a href="https://macoredroid.github.io/Lumo_FlyWheel/"
+                >Vol. I <span aria-hidden="true">↗</span></a
+              ><a
+                href="https://macoredroid.github.io/Lumo_FlyWheel/round-f.html"
+                >Vol. II <span aria-hidden="true">↗</span></a
+              ><a
+                href="https://macoredroid.github.io/Lumo_FlyWheel/gdn-prefix-cache.html"
+                >Vol. IV <span aria-hidden="true">↗</span></a
+              ><a
+                href="https://macoredroid.github.io/Lumo_FlyWheel/stateless-tree.html"
+                >Vol. V <span aria-hidden="true">↗</span></a
+              ><a
+                href="https://macoredroid.github.io/Lumo_FlyWheel/spine-reorder.html"
+                >Vol. VI <span aria-hidden="true">↗</span></a
+              ><a
+                href="https://macoredroid.github.io/Lumo_FlyWheel/keep-or-replay.html"
+                >Vol. VII <span aria-hidden="true">↗</span></a
+              >
+            </div>
+          </article>
+          <article class="work-card" data-category="evaluation">
+            <div class="card-kicker">
+              <span>Interpretability · Causal steering</span
+              ><span>Independent · Jul–Aug 2026</span>
+            </div>
+            <h3>Lumo J-Lens</h3>
+            <p class="card-summary">
+              Reproducing Anthropic’s Jacobian lens on a working coding agent
+              and testing causal steering under execution-grade controls.
+            </p>
+            <details>
+              <summary>
+                Explore the work <span class="plus" aria-hidden="true"></span>
+              </summary>
+              <div class="detail-body">
+                <p>
+                  Reproduced lens behavior on a quantized recurrent-hybrid
+                  model; implemented native low-precision vector–Jacobian
+                  products and pinned numerical tests. Apparent positive
+                  agent-reading results failed leakage and matched-baseline
+                  controls.
+                </p>
+                <p>
+                  Demonstrated bounded activation steering of a shell command
+                  under norm-matched controls and necessity tests; showed that a
+                  reasoning runway can re-derive the original action. Released
+                  positive and negative results with reproducible artifacts.
+                </p>
+              </div>
+            </details>
+            <div class="card-links">
+              <a href="https://macoredroid.github.io/steering-a-coding-agent/"
+                >Research write-up <span aria-hidden="true">↗</span></a
+              >
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="section" id="earlier">
+        <div class="section-heading">
+          <p class="eyebrow">Earlier experience</p>
+          <h2>Engineering experience</h2>
+          <p>Healthcare AI, enterprise agents and product infrastructure</p>
+        </div>
+        <div class="cards">
+          <article class="work-card" data-category="evaluation">
+            <div class="card-kicker">
+              <span>Software Engineer</span><span>Jul 2025–Jul 2026</span>
+            </div>
+            <h3>Amazon · AWS Healthcare AI</h3>
+            <p class="card-summary">
+              Clinical knowledge systems, evidence-grounded medical AI, privacy
+              and evaluation.
+            </p>
+            <details>
+              <summary>
+                Explore the work <span class="plus" aria-hidden="true"></span>
+              </summary>
+              <div class="detail-body">
+                <p>
+                  Designed an ontology-enriched patient health index over FHIR,
+                  HL7 and notes, with ICD-10, SNOMED CT, RxNorm and LOINC,
+                  assertion/temporality-aware propositions, targeted evidence
+                  retrieval, incremental updates and per-claim citations.
+                </p>
+                <p>
+                  Built HCC candidate mining, deterministic mapping and
+                  suppression, citation-backed evidence compilation, clinical
+                  quality evaluation and recall analysis. Designed layered PHI
+                  de-identification, human-review calibration and adversarial
+                  privacy evaluation.
+                </p>
+                <p>
+                  Owned clinical summarization workflows with independent
+                  hallucination checks, source linking, asynchronous
+                  orchestration and clinician-edit feedback for regression and
+                  prompt improvements. Built clinical coding service integration
+                  tests and release validation.
+                </p>
+              </div>
+            </details>
+          </article>
+          <article class="work-card" data-category="evaluation">
+            <div class="card-kicker">
+              <span>Software Engineer</span><span>May 2023–Jul 2025</span>
+            </div>
+            <h3>Salesforce · Agentforce</h3>
+            <p class="card-summary">
+              Insurance domain agents, platform tools, evaluation and runtime
+              reliability.
+            </p>
+            <details>
+              <summary>
+                Explore the work <span class="plus" aria-hidden="true"></span>
+              </summary>
+              <div class="detail-body">
+                <p>
+                  Built enterprise agent workflows with Apex APIs enforcing
+                  identity-aware authorization, server-side numerical
+                  aggregation and preformatted summaries. Designed tool
+                  consolidation and user-group filtering.
+                </p>
+                <p>
+                  Proposed invocation-context scoping and router reasoning
+                  observability. Developed golden-set evaluation, telemetry,
+                  prompt/tool A/B experiments, tool versioning, shadow
+                  evaluation and latency/cost controls.
+                </p>
+                <p>
+                  Structured a customizable API and template architecture for
+                  customer-specific agent extensions. Earlier digital lending
+                  work included modular loan-origination services and cached
+                  quoting APIs.
+                </p>
+              </div>
+            </details>
+          </article>
+          <article class="work-card" data-category="systems">
+            <div class="card-kicker">
+              <span>Co-founder &amp; Engineer</span
+              ><span>Sep 2019–Jun 2021</span>
+            </div>
+            <h3>LawPorter</h3>
+            <p class="card-summary">
+              Legal workflow software and multi-tenant financial data systems.
+            </p>
+            <details>
+              <summary>
+                Explore the work <span class="plus" aria-hidden="true"></span>
+              </summary>
+              <div class="detail-body">
+                <p>
+                  Led a five-engineer team building a Kubernetes bankruptcy SaaS
+                  for case filing, creditors, claims management and
+                  distribution. Developed the claims engine, tenant isolation,
+                  service mesh, canary deployment, CI/CD and log observability.
+                </p>
+              </div>
+            </details>
+            <div class="card-links">
+              <a href="https://www.lawporter.com/"
+                >LawPorter <span aria-hidden="true">↗</span></a
+              >
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="section" id="projects">
+        <div class="section-heading">
+          <p class="eyebrow">Selected projects</p>
+          <h2>Independent engineering</h2>
+          <p>Research systems and applications</p>
+        </div>
+        <div class="cards">
+          <article class="work-card" data-category="training">
+            <div class="card-kicker">
+              <span>PyTorch · Probabilistic modeling</span><span>2025</span>
+            </div>
+            <h3>AlphaPolicy</h3>
+            <p class="card-summary">
+              Distributional return forecasting and learned portfolio policy.
+            </p>
+            <details>
+              <summary>
+                Explore the work <span class="plus" aria-hidden="true"></span>
+              </summary>
+              <div class="detail-body">
+                <p>
+                  Built a two-stage model using a pretrained sequence encoder,
+                  numeric branch and temporal/cross-sectional Transformers,
+                  followed by a constrained allocation policy. Designed
+                  distributional losses, differentiable risk/cost objectives,
+                  time-disjoint evaluation and leakage prevention.
+                </p>
+              </div>
+            </details>
+            <div class="card-links">
+              <a href="https://ai.stock.lumorik.com/"
+                >Project <span aria-hidden="true">↗</span></a
+              >
+            </div>
+          </article>
+          <article class="work-card" data-category="evaluation">
+            <div class="card-kicker">
+              <span>AI education · Agents</span><span>2025</span>
+            </div>
+            <h3>Lumorik</h3>
+            <p class="card-summary">
+              Streaming learning workflows, retrieval, voice tutoring and AI
+              interviewing.
+            </p>
+            <details>
+              <summary>
+                Explore the work <span class="plus" aria-hidden="true"></span>
+              </summary>
+              <div class="detail-body">
+                <p>
+                  Built goal-to-curriculum generation, adaptive textbook and
+                  study planning, citation-backed PDF retrieval, real-time voice
+                  sessions, annotation Q&amp;A, long-term study memory and
+                  spaced repetition.
+                </p>
+                <p>
+                  Designed a JSON-driven tool-calling interview workflow with
+                  coding workspace synchronization, resumable execution,
+                  instrumentation and persistent sessions.
+                </p>
+              </div>
+            </details>
+            <div class="card-links">
+              <a href="https://ai.tutor.lumorik.com/"
+                >Project <span aria-hidden="true">↗</span></a
+              >
+            </div>
+          </article>
+          <article class="work-card" data-category="training">
+            <div class="card-kicker">
+              <span>Multimodal foundation models</span><span>2026</span>
+            </div>
+            <h3>LumoOmni</h3>
+            <p class="card-summary">
+              Staged vision-language and discrete-token omni-modal research.
+            </p>
+            <details>
+              <summary>
+                Explore the work <span class="plus" aria-hidden="true"></span>
+              </summary>
+              <div class="detail-body">
+                <p>
+                  Developed a vision connector with Perceiver-style resampling
+                  and projection into a frozen text backbone, plus
+                  image-ablation checks for modality grounding. Designed a
+                  unified token interface for text/image/audio, vocabulary-row
+                  warm-start adapters and dataset validation gates.
+                </p>
+              </div>
+            </details>
+          </article>
+        </div>
+      </section>
+      <section class="section skills-education">
+        <div>
+          <p class="eyebrow">Technical toolkit</p>
+          <h2>Skills</h2>
+          <div class="skill-list">
+            <span>PyTorch</span><span>Python</span><span>LoRA SFT</span
+            ><span>GRPO / GSPO</span><span>RL with verifiable rewards</span
+            ><span>On-policy distillation</span
+            ><span>Synthetic data generation</span
+            ><span>Human-in-the-loop curation</span><span>Benchmark design</span
+            ><span>Agent evaluation</span><span>NeMo RL</span><span>SkyRL</span
+            ><span>Megatron</span><span>vLLM</span><span>FSDP2</span
+            ><span>Expert / context parallelism</span><span>CUDA / Triton</span
+            ><span>Speculative decoding</span><span>Transformers</span
+            ><span>NumPy / Pandas</span><span>C++ / Java / Go / SQL</span
+            ><span>Docker / Kubernetes</span><span>AWS / GCP</span
+            ><span>FastAPI / LangChain / RAG</span
+            ><span>Temporal / BigQuery / PostgreSQL</span
+            ><span>FHIR / HL7</span>
+          </div>
+        </div>
+        <div class="education">
+          <p class="eyebrow">Education</p>
+          <h2>Academic background</h2>
+          <h3>UC Irvine</h3>
+          <p>Master’s in Computer Science · 2022</p>
+          <h3>Shanghai Jiao Tong University</h3>
+          <p>Bachelor’s in Computer Science · 2021</p>
+        </div>
+      </section>
+      <footer>
+        <div>
+          <a class="wordmark" href="#top">Mark Ma<span>.</span></a>
+          <p>Applied AI &amp; independent research</p>
+        </div>
+        <div class="footer-links">
+          <a href="resume.html">Full résumé ↗</a
+          ><a href="Zhiyuan_Ma_Resume.pdf">PDF ↗</a
+          ><a href="https://linkedin.com/in/zhiyuanmatech">LinkedIn ↗</a
+          ><a href="https://github.com/MaCoredroid">GitHub ↗</a>
+        </div>
+        <p class="footer-note">Updated December 2026 · Public portfolio</p>
+      </footer>
+    </main>
+  </body>
 </html>
