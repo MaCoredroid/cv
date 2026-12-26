@@ -1,0 +1,1108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Zhiyuan (Mark) Ma — LLM post-training, reinforcement learning, synthetic data and distributed training systems. Experience, research and publications."
+    />
+    <meta
+      property="og:title"
+      content="Zhiyuan (Mark) Ma — Post-Training &amp; Alignment"
+    />
+    <meta
+      property="og:description"
+      content="Post-training, human-in-the-loop data curation, agent evaluation and inference systems."
+    />
+    <meta property="og:url" content="https://macoredroid.github.io/cv/" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' rx='17' fill='%23bb6247'/%3E%3Ctext x='40' y='57' font-family='Georgia' font-size='48' fill='%23fffdf7' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <title>Public artifacts — Zhiyuan (Mark) Ma</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="portfolio.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="nav-inner">
+        <a class="wordmark" href="index.html" aria-label="Home"
+          >Mark Ma<span>.</span></a
+        >
+        <nav aria-label="Main navigation">
+          <a href="index.html#experience">Experience</a
+          ><a href="index.html#research">Research</a
+          ><a href="index.html#earlier">Career</a
+          ><a href="index.html#projects">Projects</a
+          ><a href="artifacts.html">Artifacts</a>
+        </nav>
+        <a class="nav-cta" href="resume.html"
+          >Résumé <span aria-hidden="true">↗</span></a
+        >
+      </div>
+    </header>
+    <main class="layout">
+      <section class="artifact-intro" id="top">
+        <a class="back-link" href="index.html">← Portfolio</a>
+        <p class="eyebrow">Research notebook · Written work · Open source</p>
+        <h1>Papers, code &amp;<br /><em>experiments.</em></h1>
+        <p>
+          My public research, papers, benchmark specifications, source code, and
+          contributions to ML training libraries. The entries link to the
+          original artifacts so that their results, methodology, and scope can
+          be inspected directly.
+        </p>
+      </section>
+      <div class="explorer artifact-explorer">
+        <div class="search-wrap">
+          <label for="search">Browse the artifact library</label
+          ><input
+            id="search"
+            type="search"
+            placeholder="Find a paper, benchmark, pull request, or repo…"
+            autocomplete="off"
+          />
+        </div>
+        <div class="filters" aria-label="Filter artifacts">
+          <button data-filter="all" aria-pressed="true">All artifacts</button
+          ><button data-filter="scale" aria-pressed="false">
+            Model post-training &amp; alignment</button
+          ><button data-filter="upstream" aria-pressed="false">
+            Training systems contributions</button
+          ><button data-filter="training" aria-pressed="false">
+            Coding-model post-training &amp; distillation</button
+          ><button data-filter="inference" aria-pressed="false">
+            Inference &amp; GPU systems</button
+          ><button data-filter="interpretability" aria-pressed="false">
+            Model interpretability &amp; steering</button
+          ><button data-filter="projects" aria-pressed="false">
+            Additional public ML engineering
+          </button>
+        </div>
+        <p id="result-count" class="result-count" aria-live="polite"></p>
+      </div>
+      <section class="section artifact-section" id="scale">
+        <div class="section-heading">
+          <h2>Model post-training &amp; alignment</h2>
+          <p>
+            Official public papers and team evaluation results from Scale and
+            NVIDIA.
+          </p>
+        </div>
+        <div class="artifact-list">
+          <article class="artifact-entry" data-category="scale">
+            <a href="https://scale.com/blog/scale-partners-with-nvidia"
+              ><div>
+                <h3>
+                  Nemotron 3.5 Super VL: early-access enterprise post-training
+                </h3>
+                <p>
+                  Scale · team results
+                  <span aria-hidden="true">·</span> scale.com
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="scale">
+            <a
+              href="https://scale.com/blog/building-a-real-time-copilot-for-global-insurance-company"
+              ><div>
+                <h3>
+                  Real-time insurance copilot: synthetic data, SFT and GSPO
+                </h3>
+                <p>
+                  Scale · technical article
+                  <span aria-hidden="true">·</span> scale.com
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="scale">
+            <a
+              href="https://scale.com/blog/hardening-nemotron-at-the-model-layer"
+              ><div>
+                <h3>Hardening Nemotron at the Model Layer</h3>
+                <p>
+                  Scale · safety post-training
+                  <span aria-hidden="true">·</span> scale.com
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="scale">
+            <a href="https://blogs.nvidia.com/blog/nemotron-3-5-super-vl/"
+              ><div>
+                <h3>NVIDIA Nemotron launch announcement</h3>
+                <p>
+                  NVIDIA · partner announcement
+                  <span aria-hidden="true">·</span> blogs.nvidia.com
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="scale">
+            <a
+              href="https://www.linkedin.com/feed/update/urn:li:activity:7518753778511196160/"
+              ><div>
+                <h3>Jensen Huang keynote highlight</h3>
+                <p>
+                  Scale · public video on LinkedIn
+                  <span aria-hidden="true">·</span> linkedin.com
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="scale">
+            <a href="https://scale.com/blog/scale-at-gtc-dc"
+              ><div>
+                <h3>Scale and NVIDIA Make Open Models Mission-Ready</h3>
+                <p>
+                  Scale · GTC DC <span aria-hidden="true">·</span> scale.com
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="scale">
+            <a
+              href="https://labs.scale.com/papers/build-once-ask-many-how-a-small-model-beat-afrontier-model-at-1of-the-cost"
+              ><div>
+                <h3>Build Once, Ask Many</h3>
+                <p>
+                  Scale Labs · first-author paper
+                  <span aria-hidden="true">·</span> labs.scale.com
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+        </div>
+      </section>
+      <section class="section artifact-section" id="upstream">
+        <div class="section-heading">
+          <h2>Training systems contributions</h2>
+          <p>
+            Fourteen publicly submitted framework pull requests. Each link
+            preserves its review and merge history.
+          </p>
+        </div>
+        <div class="artifact-list">
+          <article class="artifact-entry" data-category="upstream">
+            <a href="https://github.com/NVIDIA-NeMo/RL/pull/4222"
+              ><div>
+                <h3>
+                  NeMo RL #4222 · Chunk target log-probabilities without tensor
+                  parallelism — long-context OOM
+                </h3>
+                <p>
+                  Public pull request · closed
+                  <span aria-hidden="true">·</span> github.com
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="upstream">
+            <a href="https://github.com/NVIDIA-NeMo/RL/pull/4226"
+              ><div>
+                <h3>
+                  NeMo RL #4226 · Configurable FSDP2 mixed-precision output
+                  dtype
+                </h3>
+                <p>
+                  Public pull request · closed
+                  <span aria-hidden="true">·</span> github.com
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="upstream">
+            <a href="https://github.com/NVIDIA-NeMo/RL/pull/4259"
+              ><div>
+                <h3>
+                  NeMo RL #4259 · Merge LoRA refit weights through checkpoint
+                  wrappers
+                </h3>
+                <p>
+                  Public pull request · closed
+                  <span aria-hidden="true">·</span> github.com
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="upstream">
+            <a href="https://github.com/NVIDIA-NeMo/RL/pull/4223"
+              ><div>
+                <h3>
+                  NeMo RL #4223 · Stream prompt groups from the native
+                  multi-turn collector
+                </h3>
+                <p>
+                  Public pull request · closed
+                  <span aria-hidden="true">·</span> github.com
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="upstream">
+            <a href="https://github.com/NVIDIA-NeMo/RL/pull/4224"
+              ><div>
+                <h3>
+                  NeMo RL #4224 · FIFO target assignment for streamed prompt
+                  groups
+                </h3>
+                <p>
+                  Public pull request · closed
+                  <span aria-hidden="true">·</span> github.com
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="upstream">
+            <a href="https://github.com/NVIDIA-NeMo/RL/pull/4240"
+              ><div>
+                <h3>
+                  NeMo RL #4240 · Routed-expert range checks and integer route
+                  correctness
+                </h3>
+                <p>
+                  Public pull request · closed
+                  <span aria-hidden="true">·</span> github.com
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="upstream">
+            <a href="https://github.com/NVIDIA-NeMo/RL/pull/4218"
+              ><div>
+                <h3>
+                  NeMo RL #4218 · Validate generation log-probabilities instead
+                  of zero-filling
+                </h3>
+                <p>
+                  Public pull request · closed
+                  <span aria-hidden="true">·</span> github.com
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="upstream">
+            <a href="https://github.com/NVIDIA-NeMo/RL/pull/4229"
+              ><div>
+                <h3>
+                  NeMo RL #4229 · Abort policy for generation log-probability
+                  validation
+                </h3>
+                <p>
+                  Public pull request · closed
+                  <span aria-hidden="true">·</span> github.com
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="upstream">
+            <a href="https://github.com/NVIDIA-NeMo/RL/pull/4220"
+              ><div>
+                <h3>NeMo RL #4220 · Forward thinking-token budget to vLLM</h3>
+                <p>
+                  Public pull request · closed
+                  <span aria-hidden="true">·</span> github.com
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="upstream">
+            <a href="https://github.com/NVIDIA-NeMo/RL/pull/4221"
+              ><div>
+                <h3>
+                  NeMo RL #4221 · LLM-class usage context for the async engine
+                </h3>
+                <p>
+                  Public pull request · closed
+                  <span aria-hidden="true">·</span> github.com
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="upstream">
+            <a href="https://github.com/NVIDIA-NeMo/RL/pull/4225"
+              ><div>
+                <h3>
+                  NeMo RL #4225 · Context-cost reward shaping for multi-turn
+                  rollouts
+                </h3>
+                <p>
+                  Public pull request · closed
+                  <span aria-hidden="true">·</span> github.com
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="upstream">
+            <a href="https://github.com/NVIDIA-NeMo/RL/pull/4227"
+              ><div>
+                <h3>
+                  NeMo RL #4227 · CUDA memory-history snapshot on worker OOM
+                </h3>
+                <p>
+                  Public pull request · closed
+                  <span aria-hidden="true">·</span> github.com
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="upstream">
+            <a href="https://github.com/NVIDIA-NeMo/RL/pull/4423"
+              ><div>
+                <h3>
+                  NeMo RL #4423 · Verify optimizer state restoration on resume
+                </h3>
+                <p>
+                  Public pull request · closed
+                  <span aria-hidden="true">·</span> github.com
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="upstream">
+            <a href="https://github.com/NVIDIA-NeMo/Automodel/pull/4120"
+              ><div>
+                <h3>Automodel #4120 · Restore TE FusedAdam optimizer state</h3>
+                <p>
+                  Public pull request · closed
+                  <span aria-hidden="true">·</span> github.com
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="upstream">
+            <a
+              href="https://github.com/search?q=is%3Apr+author%3Azhiyuanma-agents&amp;type=pullrequests"
+              ><div>
+                <h3>All public upstream PRs</h3>
+                <p>
+                  GitHub search · author zhiyuanma-agents
+                  <span aria-hidden="true">·</span> github.com
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+        </div>
+      </section>
+      <section class="section artifact-section" id="training">
+        <div class="section-heading">
+          <h2>Coding-model post-training &amp; distillation</h2>
+          <p>
+            Preprint, source repository and thirteen illustrated essays on
+            reward design, teachers and agent learning.
+          </p>
+        </div>
+        <div class="artifact-list">
+          <article class="artifact-entry" data-category="training">
+            <a href="https://arxiv.org/abs/2611.38593"
+              ><div>
+                <h3>Proximity over Strength in On-Policy Distillation</h3>
+                <p>
+                  arXiv · first-author preprint
+                  <span aria-hidden="true">·</span> arxiv.org
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="training">
+            <a href="https://arxiv.org/pdf/2611.38593"
+              ><div>
+                <h3>On-policy distillation preprint PDF</h3>
+                <p>arXiv · PDF <span aria-hidden="true">·</span> arxiv.org</p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="training">
+            <a href="https://github.com/MaCoredroid/collective-intelligence"
+              ><div>
+                <h3>Collective intelligence source repository</h3>
+                <p>
+                  GitHub · published research series
+                  <span aria-hidden="true">·</span> github.com
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="training">
+            <a href="https://macoredroid.github.io/collective-intelligence/"
+              ><div>
+                <h3>Part 1 · The Harness Is Part of the Model</h3>
+                <p>
+                  Independent research essay
+                  <span aria-hidden="true">·</span> macoredroid.github.io
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="training">
+            <a
+              href="https://macoredroid.github.io/collective-intelligence/part-2/"
+              ><div>
+                <h3>Part 2 · The Wall, the Compile Tax, and the Oracle</h3>
+                <p>
+                  Independent research essay
+                  <span aria-hidden="true">·</span> macoredroid.github.io
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="training">
+            <a
+              href="https://macoredroid.github.io/collective-intelligence/part-3/"
+              ><div>
+                <h3>Part 3 · Climbing From Zero Without a Teacher</h3>
+                <p>
+                  Independent research essay
+                  <span aria-hidden="true">·</span> macoredroid.github.io
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="training">
+            <a
+              href="https://macoredroid.github.io/collective-intelligence/part-4/"
+              ><div>
+                <h3>
+                  Part 4 · Borrowing a Foothold: Distilling Simulated Annealing
+                  into a 9B Agent
+                </h3>
+                <p>
+                  Independent research essay
+                  <span aria-hidden="true">·</span> macoredroid.github.io
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="training">
+            <a
+              href="https://macoredroid.github.io/collective-intelligence/part-5/"
+              ><div>
+                <h3>
+                  Part 5 · When the Reward Misses the Algorithm: Adding an LLM
+                  Judge to Verifiable RL
+                </h3>
+                <p>
+                  Independent research essay
+                  <span aria-hidden="true">·</span> macoredroid.github.io
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="training">
+            <a
+              href="https://macoredroid.github.io/collective-intelligence/part-6/"
+              ><div>
+                <h3>
+                  Part 6 · Fork, Talk, Submit: Building and Training an Agent
+                  Team
+                </h3>
+                <p>
+                  Independent research essay
+                  <span aria-hidden="true">·</span> macoredroid.github.io
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="training">
+            <a
+              href="https://macoredroid.github.io/collective-intelligence/part-7/"
+              ><div>
+                <h3>Part 7 · The Distance to a Teacher</h3>
+                <p>
+                  Independent research essay
+                  <span aria-hidden="true">·</span> macoredroid.github.io
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="training">
+            <a
+              href="https://macoredroid.github.io/collective-intelligence/part-8/"
+              ><div>
+                <h3>Part 8 · One Harness, Six Ways to Work</h3>
+                <p>
+                  Independent research essay
+                  <span aria-hidden="true">·</span> macoredroid.github.io
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="training">
+            <a
+              href="https://macoredroid.github.io/collective-intelligence/part-9/"
+              ><div>
+                <h3>Part 9 · What Did Distillation Buy?</h3>
+                <p>
+                  Independent research essay
+                  <span aria-hidden="true">·</span> macoredroid.github.io
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="training">
+            <a
+              href="https://macoredroid.github.io/collective-intelligence/part-10/"
+              ><div>
+                <h3>Part 10 · Where a 9B Agent Swarm Gets Stuck</h3>
+                <p>
+                  Independent research essay
+                  <span aria-hidden="true">·</span> macoredroid.github.io
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="training">
+            <a
+              href="https://macoredroid.github.io/collective-intelligence/part-11/"
+              ><div>
+                <h3>Part 11 · Demystifying On-Policy Distillation</h3>
+                <p>
+                  Independent research essay
+                  <span aria-hidden="true">·</span> macoredroid.github.io
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="training">
+            <a
+              href="https://macoredroid.github.io/collective-intelligence/part-12/"
+              ><div>
+                <h3>Part 12 · Teaching the Ending First</h3>
+                <p>
+                  Independent research essay
+                  <span aria-hidden="true">·</span> macoredroid.github.io
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="training">
+            <a
+              href="https://macoredroid.github.io/collective-intelligence/part-13/"
+              ><div>
+                <h3>Part 13 · What Can Small Weight Edits Teach a Model?</h3>
+                <p>
+                  Independent research essay
+                  <span aria-hidden="true">·</span> macoredroid.github.io
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+        </div>
+      </section>
+      <section class="section artifact-section" id="inference">
+        <div class="section-heading">
+          <h2>Inference &amp; GPU systems</h2>
+          <p>
+            Seven research volumes, paper PDF, implementation, kernels and
+            benchmark artifacts.
+          </p>
+        </div>
+        <div class="artifact-list">
+          <article class="artifact-entry" data-category="inference">
+            <a href="https://macoredroid.github.io/Lumo_FlyWheel/"
+              ><div>
+                <h3>Vol. I · Harness-coupled speculative decoding</h3>
+                <p>
+                  Independent research essay
+                  <span aria-hidden="true">·</span> macoredroid.github.io
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="inference">
+            <a href="https://macoredroid.github.io/Lumo_FlyWheel/round-f.html"
+              ><div>
+                <h3>Vol. II · The Gated-DeltaNet wall</h3>
+                <p>
+                  Independent research essay
+                  <span aria-hidden="true">·</span> macoredroid.github.io
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="inference">
+            <a
+              href="https://macoredroid.github.io/Lumo_FlyWheel/gdn-tree-scan.html"
+              ><div>
+                <h3>Vol. III · GDN Tree-Scan</h3>
+                <p>
+                  First-author systems preprint
+                  <span aria-hidden="true">·</span> macoredroid.github.io
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="inference">
+            <a
+              href="https://macoredroid.github.io/Lumo_FlyWheel/gdn-prefix-cache.html"
+              ><div>
+                <h3>Vol. IV · Bit-exact prefix caching</h3>
+                <p>
+                  Independent research essay
+                  <span aria-hidden="true">·</span> macoredroid.github.io
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="inference">
+            <a
+              href="https://macoredroid.github.io/Lumo_FlyWheel/stateless-tree.html"
+              ><div>
+                <h3>Vol. V · Stateless tree speculative decoding</h3>
+                <p>
+                  Independent research essay
+                  <span aria-hidden="true">·</span> macoredroid.github.io
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="inference">
+            <a
+              href="https://macoredroid.github.io/Lumo_FlyWheel/spine-reorder.html"
+              ><div>
+                <h3>Vol. VI · One bit in the last place</h3>
+                <p>
+                  Independent research essay
+                  <span aria-hidden="true">·</span> macoredroid.github.io
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="inference">
+            <a
+              href="https://macoredroid.github.io/Lumo_FlyWheel/keep-or-replay.html"
+              ><div>
+                <h3>Vol. VII · Keep or replay</h3>
+                <p>
+                  Independent research essay
+                  <span aria-hidden="true">·</span> macoredroid.github.io
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="inference">
+            <a
+              href="https://github.com/MaCoredroid/Lumo_FlyWheel/blob/main/papers/gdn-tree-scan-mlsys/main.pdf"
+              ><div>
+                <h3>GDN Tree-Scan paper PDF</h3>
+                <p>
+                  GitHub · paper PDF
+                  <span aria-hidden="true">·</span> github.com
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="inference">
+            <a href="https://github.com/MaCoredroid/Lumo_FlyWheel"
+              ><div>
+                <h3>Lumo FlyWheel implementation</h3>
+                <p>
+                  GitHub · research code
+                  <span aria-hidden="true">·</span> github.com
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="inference">
+            <a
+              href="https://github.com/MaCoredroid/Lumo_FlyWheel/blob/main/src/lumo_flywheel_serving/fr10_gdn_tree_kernel.py"
+              ><div>
+                <h3>GDN tree-scan kernel</h3>
+                <p>
+                  GitHub · Triton implementation
+                  <span aria-hidden="true">·</span> github.com
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="inference">
+            <a
+              href="https://github.com/MaCoredroid/Lumo_FlyWheel/blob/main/scripts/fr13_patch_fa2_tree_bias.py"
+              ><div>
+                <h3>FlashAttention tree-bias patch</h3>
+                <p>
+                  GitHub · kernel patch
+                  <span aria-hidden="true">·</span> github.com
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="inference">
+            <a
+              href="https://github.com/MaCoredroid/Lumo_FlyWheel/blob/main/scripts/fr13_device_multidraft_kernel.py"
+              ><div>
+                <h3>Device multidraft committer</h3>
+                <p>
+                  GitHub · kernel <span aria-hidden="true">·</span> github.com
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="inference">
+            <a
+              href="https://github.com/MaCoredroid/Lumo_FlyWheel/blob/main/scripts/fr10_phase4_patch_vllm_tree_gdn.py"
+              ><div>
+                <h3>vLLM GDN tree wiring patch</h3>
+                <p>
+                  GitHub · integration
+                  <span aria-hidden="true">·</span> github.com
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="inference">
+            <a
+              href="https://github.com/MaCoredroid/Lumo_FlyWheel/blob/main/docs/codex-bench-spec-v2_3.md"
+              ><div>
+                <h3>CNB-55 benchmark specification</h3>
+                <p>
+                  GitHub · benchmark design
+                  <span aria-hidden="true">·</span> github.com
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="inference">
+            <a
+              href="https://github.com/MaCoredroid/Lumo_FlyWheel/tree/main/benchmark_blueprints"
+              ><div>
+                <h3>CNB-55 benchmark blueprints</h3>
+                <p>
+                  GitHub · benchmark task families
+                  <span aria-hidden="true">·</span> github.com
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="inference">
+            <a
+              href="https://github.com/MaCoredroid/Lumo_FlyWheel/tree/main/docs/reports"
+              ><div>
+                <h3>Lumo FlyWheel reports and measurements</h3>
+                <p>
+                  GitHub · reports <span aria-hidden="true">·</span> github.com
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+        </div>
+      </section>
+      <section class="section artifact-section" id="interpretability">
+        <div class="section-heading">
+          <h2>Model interpretability &amp; steering</h2>
+          <p>
+            Research essay, implementation, reproduction instructions and
+            evaluation artifacts.
+          </p>
+        </div>
+        <div class="artifact-list">
+          <article class="artifact-entry" data-category="interpretability">
+            <a href="https://macoredroid.github.io/steering-a-coding-agent/"
+              ><div>
+                <h3>Reading and Steering a Coding Agent</h3>
+                <p>
+                  Independent research essay
+                  <span aria-hidden="true">·</span> macoredroid.github.io
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="interpretability">
+            <a href="https://github.com/MaCoredroid/steering-a-coding-agent"
+              ><div>
+                <h3>Steering a Coding Agent source</h3>
+                <p>
+                  GitHub · implementation and experiments
+                  <span aria-hidden="true">·</span> github.com
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="interpretability">
+            <a
+              href="https://github.com/MaCoredroid/steering-a-coding-agent/blob/main/docs/JLENS_NVFP4_REPRODUCTION.md"
+              ><div>
+                <h3>Reproduction: quantized Jacobian lens</h3>
+                <p>
+                  GitHub · reproduction
+                  <span aria-hidden="true">·</span> github.com
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="interpretability">
+            <a
+              href="https://github.com/MaCoredroid/steering-a-coding-agent/tree/main/validation"
+              ><div>
+                <h3>Experiment manifests and validation</h3>
+                <p>
+                  GitHub · validation artifacts
+                  <span aria-hidden="true">·</span> github.com
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="interpretability">
+            <a
+              href="https://github.com/MaCoredroid/steering-a-coding-agent/tree/main/artifacts"
+              ><div>
+                <h3>Published experiment artifacts</h3>
+                <p>
+                  GitHub · artifact manifests
+                  <span aria-hidden="true">·</span> github.com
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="interpretability">
+            <a href="https://github.com/MaCoredroid/lumo_J_lens"
+              ><div>
+                <h3>Lumo J-Lens serving and evaluation</h3>
+                <p>
+                  GitHub · serving and evaluation code
+                  <span aria-hidden="true">·</span> github.com
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+        </div>
+      </section>
+      <section class="section artifact-section" id="projects">
+        <div class="section-heading">
+          <h2>Additional public ML engineering</h2>
+          <p>Open-source projects, research plans and product websites.</p>
+        </div>
+        <div class="artifact-list">
+          <article class="artifact-entry" data-category="projects">
+            <a href="https://github.com/MaCoredroid/LumoOmni_opensource"
+              ><div>
+                <h3>LumoOmni open-source multimodal research</h3>
+                <p>
+                  GitHub · staged multimodal research
+                  <span aria-hidden="true">·</span> github.com
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="projects">
+            <a href="https://github.com/MaCoredroid/alphapolicy"
+              ><div>
+                <h3>AlphaPolicy</h3>
+                <p>
+                  GitHub · modeling and portfolio policy code
+                  <span aria-hidden="true">·</span> github.com
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="projects">
+            <a href="https://ai.stock.lumorik.com/"
+              ><div>
+                <h3>AlphaPolicy original demo</h3>
+                <p>
+                  Original project URL · availability unverified
+                  <span aria-hidden="true">·</span> ai.stock.lumorik.com
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="projects">
+            <a href="https://ai.tutor.lumorik.com/"
+              ><div>
+                <h3>Lumorik AI Tutor</h3>
+                <p>
+                  Original project URL · availability unverified
+                  <span aria-hidden="true">·</span> ai.tutor.lumorik.com
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="projects">
+            <a href="https://www.lawporter.com/"
+              ><div>
+                <h3>LawPorter</h3>
+                <p>
+                  Public project website
+                  <span aria-hidden="true">·</span> lawporter.com
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="projects">
+            <a href="https://github.com/MaCoredroid/Lumo_Forge"
+              ><div>
+                <h3>Lumo Forge</h3>
+                <p>
+                  GitHub · public research plan, RL for kernel optimization
+                  <span aria-hidden="true">·</span> github.com
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="projects">
+            <a href="https://github.com/MaCoredroid/qwen-diffusion-agentic"
+              ><div>
+                <h3>Qwen Diffusion Agentic Lab</h3>
+                <p>
+                  GitHub · exploratory research and scripts
+                  <span aria-hidden="true">·</span> github.com
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="projects">
+            <a
+              href="https://github.com/MaCoredroid/Lumo_FlyWheel-qwen-diffusion"
+              ><div>
+                <h3>Lumo FlyWheel diffusion experiments</h3>
+                <p>
+                  GitHub · exploratory serving research
+                  <span aria-hidden="true">·</span> github.com
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="projects">
+            <a href="https://macoredroid.github.io/strata-local-inference/"
+              ><div>
+                <h3>What makes a local agent fast enough to use?</h3>
+                <p>
+                  Strata · public engineering note
+                  <span aria-hidden="true">·</span> macoredroid.github.io
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="projects">
+            <a href="https://github.com/MaCoredroid/strata-local-inference"
+              ><div>
+                <h3>Strata local inference</h3>
+                <p>
+                  GitHub · pinned deployment recipes
+                  <span aria-hidden="true">·</span> github.com
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="projects">
+            <a href="https://github.com/MaCoredroid/skill-coach"
+              ><div>
+                <h3>Agent AdamW skill coach</h3>
+                <p>
+                  GitHub · agent coaching skill
+                  <span aria-hidden="true">·</span> github.com
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="artifact-entry" data-category="projects">
+            <a href="https://github.com/MaCoredroid/Lumo_MainAgent"
+              ><div>
+                <h3>Lumo Main Agent Skills</h3>
+                <p>
+                  GitHub · agent workflow skills
+                  <span aria-hidden="true">·</span> github.com
+                </p>
+              </div>
+              <span class="artifact-arrow" aria-hidden="true">↗</span></a
+            >
+          </article>
+        </div>
+      </section>
+      <footer>
+        <div>
+          <a class="wordmark" href="#top">Mark Ma<span>.</span></a>
+          <p>Applied AI &amp; independent research</p>
+        </div>
+        <div class="footer-links">
+          <a href="artifacts.html">Artifact library ↗</a
+          ><a href="resume.html">Full résumé ↗</a
+          ><a href="Zhiyuan_Ma_Resume.pdf">PDF ↗</a
+          ><a href="https://linkedin.com/in/zhiyuanmatech">LinkedIn ↗</a
+          ><a href="https://github.com/MaCoredroid">GitHub ↗</a>
+        </div>
+        <p class="footer-note">Updated December 2026 · Public portfolio</p>
+      </footer>
+    </main>
+  </body>
+</html>

@@ -1,7 +1,9 @@
 const search = document.querySelector("#search");
 const filters = [...document.querySelectorAll("[data-filter]")];
-const cards = [...document.querySelectorAll(".work-card")];
-const sections = [...document.querySelectorAll(".section:has(.work-card)")];
+const cards = [...document.querySelectorAll(".work-card, .artifact-entry")];
+const sections = [
+  ...document.querySelectorAll(".section:has(.work-card, .artifact-entry)"),
+];
 const count = document.querySelector("#result-count");
 let category = "all";
 
@@ -18,7 +20,9 @@ function updatePortfolio() {
     if (!card.hidden) visible += 1;
   }
   for (const section of sections) {
-    section.hidden = !section.querySelector(".work-card:not([hidden])");
+    section.hidden = !section.querySelector(
+      ".work-card:not([hidden]), .artifact-entry:not([hidden])",
+    );
   }
   count.textContent =
     terms.length || category !== "all"
@@ -49,4 +53,25 @@ for (const link of document.querySelectorAll('a[href^="#"]')) {
       updatePortfolio();
     }
   });
+}
+
+// Quiet scroll-linked motion conveys progress through longer research material.
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+if (!reducedMotion.matches && "IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("arrived");
+          observer.unobserve(entry.target);
+        }
+      }
+    },
+    { threshold: 0.12 },
+  );
+  for (const item of document.querySelectorAll(
+    ".work-card, .artifact-section, .spotlights",
+  )) {
+    observer.observe(item);
+  }
 }

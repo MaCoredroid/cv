@@ -9,7 +9,7 @@
     />
     <meta
       property="og:title"
-      content="Zhiyuan (Mark) Ma — Applied AI &amp; Independent Research"
+      content="Zhiyuan (Mark) Ma — Post-Training &amp; Alignment"
     />
     <meta
       property="og:description"
@@ -40,14 +40,17 @@
       <header>
         <h1>Zhiyuan (Mark) Ma</h1>
         <p class="role">
-          LLM Post-Training · Reinforcement Learning · Synthetic Data · Training
-          Systems
+          LLM Post-Training · Alignment · RL/SFT · Synthetic Data ·
+          Compute-Efficient ML Systems
         </p>
         <p class="contacts">
           <a href="mailto:zhiyuanma0520@gmail.com">zhiyuanma0520@gmail.com</a> ·
           <a href="https://linkedin.com/in/zhiyuanmatech">LinkedIn</a> ·
           <a href="https://github.com/MaCoredroid">GitHub</a> ·
-          <a href="https://macoredroid.github.io/cv/">Portfolio</a>
+          <a href="https://macoredroid.github.io/cv/">Portfolio</a> ·
+          <a href="https://macoredroid.github.io/cv/artifacts.html"
+            >Public artifacts</a
+          >
         </p>
         <p>
           Software engineer at Scale AI specializing in post-training,
@@ -64,50 +67,16 @@
         </div>
         <article>
           <div class="resume-title">
-            <h3>Build Once, Ask Many</h3>
-            <span>Scale AI · 2026</span>
-          </div>
-          <p>
-            <strong
-              >A first-author Scale Labs preprint on reusable evidence
-              preparation for long-horizon document question answering.</strong
-            >
-          </p>
-          <ul>
-            <li>
-              With Sara Bolouki and Darsh Khandelwal, developed a
-              collection-level preparation pipeline combining structured facts,
-              source-grounded evidence, indexed search and read-only tools.
-              Evaluated under fixed-model, fixed-harness comparisons and
-              ablations on Harvey LAB.
-            </li>
-            <li>
-              On 200 held-out tasks, GPT-6 Luna achieved 63 full passes with the
-              pipeline versus 32 with its standard tools and 48 for GPT-5.6 Sol
-              with standard tools. Model cost per question was $0.030 versus
-              $2.51 for Sol, after the one-time build. The result is specific to
-              this benchmark and cost excludes preprocessing.
-            </li>
-          </ul>
-          <p class="resume-links">
-            <a
-              href="https://labs.scale.com/papers/build-once-ask-many-how-a-small-model-beat-afrontier-model-at-1of-the-cost"
-              >Scale Labs paper <span aria-hidden="true">↗</span></a
-            ><a href="https://scale.com/blog/scale-at-gtc-dc"
-              >Scale GTC DC overview <span aria-hidden="true">↗</span></a
-            >
-          </p>
-        </article>
-        <article>
-          <div class="resume-title">
             <h3>Human-in-the-loop synthetic data</h3>
             <span>Scale AI · 2026</span>
           </div>
           <p>
             <strong
-              >Designed a full synthetic-data pipeline that turns calibrated
-              benchmark scenarios into curated training examples for
-              long-horizon tool-using agents.</strong
+              >Designed the learning-data pipeline end to end: benchmark
+              generation, model-differential difficulty calibration, human
+              curation and trace-level error analysis, then training-set
+              construction for long-horizon outcome-verifiable
+              post-training.</strong
             >
           </p>
           <ul>
@@ -133,6 +102,98 @@
               outcome-verifiable training environments.
             </li>
           </ul>
+        </article>
+        <article>
+          <div class="resume-title">
+            <h3>Early-access Nemotron 3.5 Super VL: SFT and RL</h3>
+            <span>Scale AI · 2026</span>
+          </div>
+          <p>
+            <strong
+              >Worked on the first enterprise adaptation round for the
+              early-access multimodal hybrid MoE, from data and baseline
+              evaluation through LoRA SFT and verifiable-reward RL.</strong
+            >
+          </p>
+          <ul>
+            <li>
+              Developed the end-to-end post-training recipe in enterprise
+              document and tool-using workflows: synthetic scenarios,
+              rejection-sampled successful reasoning trajectories,
+              architecture-aware LoRA SFT, GSPO and executable rewards, then
+              paired evaluation of SFT and RL checkpoints. Focused on adapting
+              the existing model to specific tasks.
+            </li>
+            <li>
+              Scale published a controlled synthetic French CRM fact-extraction
+              evaluation: 76.1% to 93.8% after SFT and RL, with training
+              reported on eight H100s. Scale also reported frontier-equivalent
+              accuracy for its post-trained financial reconciliation model at
+              about 40× lower inference cost and 5× faster responses, and for
+              data-room diligence at about one-eighteenth the inference cost and
+              more than 2× faster response. These are published team results in
+              each evaluation setting.
+            </li>
+            <li>
+              Worked on Hopper-class GPU memory constraints, frozen-vision LoRA
+              adaptation, efficient loss computation and
+              FSDP2/expert/context-parallel training. The associated public
+              technical article describes synthetic training data, the
+              SFT-to-GSPO recipe and upstream improvements to hybrid-MoE
+              post-training.
+            </li>
+          </ul>
+          <p class="resume-links">
+            <a
+              href="https://scale.com/blog/building-a-real-time-copilot-for-global-insurance-company"
+              >Scale technical SFT/RL article
+              <span aria-hidden="true">↗</span></a
+            ><a href="https://scale.com/blog/scale-partners-with-nvidia"
+              >Scale collaboration and results
+              <span aria-hidden="true">↗</span></a
+            ><a href="https://blogs.nvidia.com/blog/nemotron-3-5-super-vl/"
+              >Official NVIDIA launch <span aria-hidden="true">↗</span></a
+            ><a
+              href="https://www.linkedin.com/feed/update/urn:li:activity:7518753778511196160/"
+              >Keynote highlight <span aria-hidden="true">↗</span></a
+            >
+          </p>
+        </article>
+        <article>
+          <div class="resume-title">
+            <h3>Safety post-training and alignment</h3>
+            <span>Scale AI · 2026</span>
+          </div>
+          <p>
+            <strong
+              >Contributed to targeted safety post-training and evaluation of
+              open-weight models: appropriate refusal, legitimate-task utility,
+              and resistance to excessive or off-task generation.</strong
+            >
+          </p>
+          <ul>
+            <li>
+              Used LoRA and GSPO with task-relative correctness and length
+              rewards, paired legitimate and inappropriate requests,
+              reasoning-budget controls and held-out evaluation. Studied
+              abstention and evidence overreliance, and evaluated utility
+              retention alongside safety.
+            </li>
+            <li>
+              Scale published Bolt team results: refusal of inappropriate
+              profiling increased from 8% to 59%, while resistance to planted
+              off-task instructions rose from 47% to 93%. Extra generation fell
+              from over 3,000 to 165 tokens per decoy, with normal-task accuracy
+              preserved in that evaluation.
+            </li>
+          </ul>
+          <p class="resume-links">
+            <a
+              href="https://scale.com/blog/hardening-nemotron-at-the-model-layer"
+              >Scale model-layer safety paper
+              <span aria-hidden="true">↗</span></a
+            >
+          </p>
         </article>
         <article>
           <div class="resume-title">
@@ -163,55 +224,14 @@
         </article>
         <article>
           <div class="resume-title">
-            <h3>Open-weight adaptation and safety</h3>
-            <span>Scale AI · 2026</span>
-          </div>
-          <p>
-            <strong
-              >Enterprise agent adaptation and evaluation, including
-              contributions to Scale’s publicly announced NVIDIA
-              collaboration.</strong
-            >
-          </p>
-          <ul>
-            <li>
-              Contributed to open-weight model adaptation and safety
-              post-training workstreams using architecture-aware LoRA, synthetic
-              data, supervised fine-tuning, verifiable rewards and matched
-              evaluation. Explored extraction, guardrails, abstention, model
-              overreliance and efficient reasoning.
-            </li>
-            <li>
-              Scale published controlled synthetic CRM extraction results of
-              76.1% to 93.8%. For its Bolt safety post-training work, Scale
-              reported inappropriate profiling refusal rising from 8% to 59% and
-              resistance to off-task instructions from 47% to 93%. These are
-              published team results in their respective evaluation settings.
-            </li>
-          </ul>
-          <p class="resume-links">
-            <a
-              href="https://scale.com/blog/hardening-nemotron-at-the-model-layer"
-              >Scale safety research <span aria-hidden="true">↗</span></a
-            ><a
-              href="https://scale.com/blog/building-a-real-time-copilot-for-global-insurance-company"
-              >CRM evaluation <span aria-hidden="true">↗</span></a
-            ><a href="https://scale.com/blog/scale-partners-with-nvidia"
-              >NVIDIA collaboration <span aria-hidden="true">↗</span></a
-            ><a href="https://blogs.nvidia.com/blog/nemotron-3-5-super-vl/"
-              >NVIDIA launch article <span aria-hidden="true">↗</span></a
-            >
-          </p>
-        </article>
-        <article>
-          <div class="resume-title">
             <h3>Distributed RL and rollout systems</h3>
             <span>Scale AI · 2026</span>
           </div>
           <p>
             <strong
-              >Build and debug the training, rollout and serving stack behind
-              long-context RL experiments.</strong
+              >Research engineering for compute-efficient long-context RL on
+              Hopper: memory fit, distributed rollout/trainer execution,
+              numerical correctness and policy refresh.</strong
             >
           </p>
           <ul>
@@ -233,11 +253,31 @@
               correctness, long-context memory, reasoning budgets, streaming
               rollouts and resume behavior.
             </li>
+            <li>
+              Submitted 14 public contributions to NVIDIA NeMo RL and Automodel,
+              including chunked log-probability autograd, configurable FSDP2
+              output dtype, wrapper-aware LoRA refit, and streaming rollout
+              collection. In the public #4222 report, a context-parallel-8
+              160k-token run that repeatedly ran out of memory at the first step
+              completed the step after the change, with roughly 15 GiB lower
+              peak memory at 20k tokens per GPU. These submissions are public
+              proposals with review histories.
+            </li>
           </ul>
           <p class="resume-links">
             <a
               href="https://github.com/search?q=is%3Apr+author%3Azhiyuanma-agents&amp;type=pullrequests"
               >Upstream pull requests <span aria-hidden="true">↗</span></a
+            ><a href="https://github.com/NVIDIA-NeMo/RL/pull/4222"
+              >Long-context memory fix · #4222
+              <span aria-hidden="true">↗</span></a
+            ><a href="https://github.com/NVIDIA-NeMo/RL/pull/4226"
+              >FSDP2 dtype · #4226 <span aria-hidden="true">↗</span></a
+            ><a href="https://github.com/NVIDIA-NeMo/RL/pull/4259"
+              >LoRA refit correctness · #4259
+              <span aria-hidden="true">↗</span></a
+            ><a href="https://macoredroid.github.io/cv/artifacts.html#upstream"
+              >All 14 contributions <span aria-hidden="true">↗</span></a
             >
           </p>
         </article>
@@ -266,6 +306,42 @@
               broken tools, context exhaustion and serving errors.
             </li>
           </ul>
+        </article>
+        <article>
+          <div class="resume-title">
+            <h3>Build Once, Ask Many</h3>
+            <span>Scale AI · 2026</span>
+          </div>
+          <p>
+            <strong
+              >First-author Scale Labs research on the harness and evidence
+              organization behind long-horizon document QA.</strong
+            >
+          </p>
+          <ul>
+            <li>
+              With Sara Bolouki and Darsh Khandelwal, developed a
+              collection-level preparation pipeline combining structured facts,
+              source-grounded evidence, indexed search and read-only tools.
+              Evaluated under fixed-model, fixed-harness comparisons and
+              ablations on Harvey LAB.
+            </li>
+            <li>
+              On 200 held-out tasks, GPT-6 Luna achieved 63 full passes with the
+              pipeline versus 32 with its standard tools and 48 for GPT-5.6 Sol
+              with standard tools. Model cost per question was $0.030 versus
+              $2.51 for Sol, after the one-time build. The result is specific to
+              this benchmark and cost excludes preprocessing.
+            </li>
+          </ul>
+          <p class="resume-links">
+            <a
+              href="https://labs.scale.com/papers/build-once-ask-many-how-a-small-model-beat-afrontier-model-at-1of-the-cost"
+              >Scale Labs paper <span aria-hidden="true">↗</span></a
+            ><a href="https://scale.com/blog/scale-at-gtc-dc"
+              >Scale GTC DC overview <span aria-hidden="true">↗</span></a
+            >
+          </p>
         </article>
         <article>
           <div class="resume-title">
@@ -327,6 +403,8 @@
           <p class="resume-links">
             <a href="https://arxiv.org/abs/2611.38593"
               >arXiv:2611.38593 <span aria-hidden="true">↗</span></a
+            ><a href="https://arxiv.org/pdf/2611.38593"
+              >Preprint PDF <span aria-hidden="true">↗</span></a
             >
           </p>
         </article>
@@ -374,6 +452,10 @@
             ><a
               href="https://macoredroid.github.io/collective-intelligence/part-13/"
               >Part 13 <span aria-hidden="true">↗</span></a
+            ><a href="https://github.com/MaCoredroid/collective-intelligence"
+              >Source repository <span aria-hidden="true">↗</span></a
+            ><a href="https://macoredroid.github.io/cv/artifacts.html#training"
+              >All 13 article links <span aria-hidden="true">↗</span></a
             >
           </p>
         </article>
@@ -470,6 +552,17 @@
             ><a
               href="https://macoredroid.github.io/Lumo_FlyWheel/keep-or-replay.html"
               >Vol. VII <span aria-hidden="true">↗</span></a
+            ><a
+              href="https://github.com/MaCoredroid/Lumo_FlyWheel/blob/main/papers/gdn-tree-scan-mlsys/main.pdf"
+              >Paper PDF <span aria-hidden="true">↗</span></a
+            ><a href="https://github.com/MaCoredroid/Lumo_FlyWheel"
+              >Code <span aria-hidden="true">↗</span></a
+            ><a
+              href="https://github.com/MaCoredroid/Lumo_FlyWheel/blob/main/docs/codex-bench-spec-v2_3.md"
+              >Benchmark specification <span aria-hidden="true">↗</span></a
+            ><a href="https://macoredroid.github.io/cv/artifacts.html#inference"
+              >Kernel and benchmark artifacts
+              <span aria-hidden="true">↗</span></a
             >
           </p>
         </article>
@@ -502,6 +595,13 @@
           <p class="resume-links">
             <a href="https://macoredroid.github.io/steering-a-coding-agent/"
               >Research write-up <span aria-hidden="true">↗</span></a
+            ><a href="https://github.com/MaCoredroid/steering-a-coding-agent"
+              >Code and experiments <span aria-hidden="true">↗</span></a
+            ><a href="https://github.com/MaCoredroid/lumo_J_lens"
+              >Serving and evaluation code <span aria-hidden="true">↗</span></a
+            ><a
+              href="https://macoredroid.github.io/cv/artifacts.html#interpretability"
+              >Reproducibility artifacts <span aria-hidden="true">↗</span></a
             >
           </p>
         </article>
@@ -626,8 +726,10 @@
             </li>
           </ul>
           <p class="resume-links">
-            <a href="https://ai.stock.lumorik.com/"
-              >Project <span aria-hidden="true">↗</span></a
+            <a href="https://github.com/MaCoredroid/alphapolicy"
+              >Open-source repository <span aria-hidden="true">↗</span></a
+            ><a href="https://ai.stock.lumorik.com/"
+              >Original demo <span aria-hidden="true">↗</span></a
             >
           </p>
         </article>
@@ -680,6 +782,11 @@
               validation gates.
             </li>
           </ul>
+          <p class="resume-links">
+            <a href="https://github.com/MaCoredroid/LumoOmni_opensource"
+              >Open-source research <span aria-hidden="true">↗</span></a
+            >
+          </p>
         </article>
       </section>
       <section>
