@@ -140,13 +140,13 @@
             run.
           </p>
           <i>Public PR ↗</i></a
-        ><a href="https://macoredroid.github.io/Lumo_FlyWheel/"
-          ><span>Independent · GPU inference</span><strong>3.04×</strong>
+        ><a href="https://arxiv.org/abs/2609.23900"
+          ><span>Independent · LumoTree arXiv</span><strong>+7.7–11.8%</strong>
           <p>
-            Measured decode speedup in a harness-coupled speculative decoding
-            configuration.
+            Decode-rate gain in two fixed-request replay corpora against native
+            MTP-5.
           </p>
-          <i>Research &amp; code ↗</i></a
+          <i>Read the preprint ↗</i></a
         >
       </section>
       <div class="explorer" id="explore">
@@ -660,13 +660,17 @@
           </article>
           <article class="work-card" data-category="systems">
             <div class="card-kicker">
-              <span>Systems preprint · GPU kernels</span
-              ><span>Independent · Apr–Jul 2026</span>
+              <span>arXiv · Sole-author systems research</span
+              ><span>Independent · Sep–Oct 2026</span>
             </div>
-            <h3>Lumo FlyWheel</h3>
+            <h3>
+              LumoTree: Path-Parallel Speculative Verification for Hybrid
+              Language Models
+            </h3>
             <p class="card-summary">
-              A single-GPU research program on inference correctness, tree
-              speculative decoding and coding-agent benchmarks.
+              Published arXiv preprint on path-parallel speculative decoding for
+              recurrent-hybrid models, built and evaluated on a single NVIDIA
+              DGX Spark.
             </p>
             <details>
               <summary>
@@ -674,8 +678,56 @@
               </summary>
               <div class="detail-body">
                 <p>
-                  First-author GDN Tree-Scan preprint develops served vLLM tree
-                  verification for recurrent-hybrid models using attention
+                  Designed a GPU verifier using shared tree metadata, reuse of
+                  recurrent state across independent paths, accepted-path replay
+                  into durable native state and coordinated convolution and
+                  attention-cache publication. Integrated fused candidate
+                  selection, device-side acceptance and graph replay into
+                  serving.
+                </p>
+                <p>
+                  The October 4 v3 paper reports pooled decoding rates of 28.13
+                  versus 26.12 tokens/s (+7.7%) and 30.76 versus 27.52 (+11.8%)
+                  against five-token native MTP on two disjoint 43-request
+                  replay corpora, three runs per principal arm. Held-out
+                  continuation checks met native-relative numerical bounds in
+                  126 cycles and detected all ten injected faults. The ten-task
+                  live-agent study found longer duration and five versus six
+                  resolved tasks, so the replay measurements do not establish
+                  end-to-end agent speedup.
+                </p>
+              </div>
+            </details>
+            <div class="card-links">
+              <a href="https://arxiv.org/abs/2609.23900"
+                >arXiv:2609.23900 <span aria-hidden="true">↗</span></a
+              ><a href="https://arxiv.org/pdf/2609.23900"
+                >Paper PDF <span aria-hidden="true">↗</span></a
+              ><a href="https://github.com/MaCoredroid/Lumo_FlyWheel"
+                >Lumo FlyWheel research and code
+                <span aria-hidden="true">↗</span></a
+              >
+            </div>
+          </article>
+          <article class="work-card" data-category="systems">
+            <div class="card-kicker">
+              <span>Systems preprint · GPU kernels</span
+              ><span>Independent · Apr–Jul 2026</span>
+            </div>
+            <h3>Lumo FlyWheel</h3>
+            <p class="card-summary">
+              A single-GPU research program on inference correctness, tree
+              speculative decoding and coding-agent benchmarks, culminating in
+              the LumoTree arXiv preprint.
+            </p>
+            <details>
+              <summary>
+                Explore the work <span class="plus" aria-hidden="true"></span>
+              </summary>
+              <div class="detail-body">
+                <p>
+                  Earlier GDN Tree-Scan technical report develops served vLLM
+                  tree verification for recurrent-hybrid models using attention
                   ancestry, recurrent state lineage and accepted-chain-only
                   state publication. Measured +27% token-weighted decode
                   throughput in the clean batch-one setting.
@@ -723,9 +775,12 @@
               ><a
                 href="https://macoredroid.github.io/Lumo_FlyWheel/keep-or-replay.html"
                 >Vol. VII <span aria-hidden="true">↗</span></a
+              ><a href="https://arxiv.org/abs/2609.23900"
+                >LumoTree arXiv preprint <span aria-hidden="true">↗</span></a
               ><a
                 href="https://github.com/MaCoredroid/Lumo_FlyWheel/blob/main/papers/gdn-tree-scan-mlsys/main.pdf"
-                >Paper PDF <span aria-hidden="true">↗</span></a
+                >Earlier GDN Tree-Scan report PDF
+                <span aria-hidden="true">↗</span></a
               ><a href="https://github.com/MaCoredroid/Lumo_FlyWheel"
                 >Code <span aria-hidden="true">↗</span></a
               ><a

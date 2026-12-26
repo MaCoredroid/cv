@@ -11,6 +11,8 @@ COLLABORATION = 'https://scale.com/blog/scale-partners-with-nvidia'
 NVIDIA = 'https://blogs.nvidia.com/blog/nemotron-3-5-super-vl/'
 GTC = 'https://scale.com/blog/scale-at-gtc-dc'
 OPD = 'https://arxiv.org/abs/2611.38593'
+LUMOTREE = 'https://arxiv.org/abs/2609.23900'
+LUMOTREE_PDF = 'https://arxiv.org/pdf/2609.23900'
 GDN_PDF = GH + 'Lumo_FlyWheel/blob/main/papers/gdn-tree-scan-mlsys/main.pdf'
 PR_SEARCH = 'https://github.com/search?q=is%3Apr+author%3Azhiyuanma-agents&type=pullrequests'
 
@@ -63,6 +65,8 @@ CI_ARTIFACTS = [('Proximity over Strength in On-Policy Distillation', OPD, 'arXi
 CI_ARTIFACTS += [(f'Part {i} · {title}', CI if i == 1 else CI+f'part-{i}/', 'Independent research essay') for i,title in enumerate(ESSAY_TITLES,1)]
 
 FLY_ARTIFACTS = [
+    ('LumoTree: Path-Parallel Speculative Verification for Hybrid Language Models', LUMOTREE, 'arXiv · sole-author preprint · v3, Oct 2026'),
+    ('LumoTree paper PDF', LUMOTREE_PDF, 'arXiv · PDF'),
     ('Vol. I · Harness-coupled speculative decoding', FLY, 'Independent research essay'),
     ('Vol. II · The Gated-DeltaNet wall', FLY+'round-f.html', 'Independent research essay'),
     ('Vol. III · GDN Tree-Scan', FLY+'gdn-tree-scan.html', 'First-author systems preprint'),
@@ -107,7 +111,7 @@ GROUPS = [
     ('scale', 'Model post-training & alignment', 'Official public papers and team evaluation results from Scale and NVIDIA.', SCALE_ARTIFACTS),
     ('upstream', 'Training systems contributions', 'Fourteen publicly submitted framework pull requests. Each link preserves its review and merge history.', PR_ARTIFACTS),
     ('training', 'Coding-model post-training & distillation', 'Preprint, source repository and thirteen illustrated essays on reward design, teachers and agent learning.', CI_ARTIFACTS),
-    ('inference', 'Inference & GPU systems', 'Seven research volumes, paper PDF, implementation, kernels and benchmark artifacts.', FLY_ARTIFACTS),
+    ('inference', 'Inference & GPU systems', 'LumoTree arXiv preprint, seven research volumes, implementation, kernels and benchmark artifacts.', FLY_ARTIFACTS),
     ('interpretability', 'Model interpretability & steering', 'Research essay, implementation, reproduction instructions and evaluation artifacts.', JLENS_ARTIFACTS),
     ('projects', 'Additional public ML engineering', 'Open-source projects, research plans and product websites.', PROJECT_ARTIFACTS),
 ]
