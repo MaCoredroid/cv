@@ -26,6 +26,36 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;display=swap"
       rel="stylesheet"
     />
+    <link rel="canonical" href="https://macoredroid.github.io/cv/" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "@id": "https://macoredroid.github.io/cv/#person",
+        "name": "Zhiyuan Ma",
+        "alternateName": ["Mark Ma", "Zhiyuan (Mark) Ma"],
+        "url": "https://macoredroid.github.io/cv/",
+        "jobTitle": "Software Engineer",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Scale AI",
+          "url": "https://scale.com/"
+        },
+        "sameAs": [
+          "https://github.com/MaCoredroid",
+          "https://github.com/zhiyuanma-agents",
+          "https://www.linkedin.com/in/zhiyuanmatech/",
+          "https://orcid.org/0009-0007-4759-2532",
+          "https://arxiv.org/a/ma_z_5"
+        ],
+        "knowsAbout": [
+          "LLM post-training",
+          "Reinforcement learning",
+          "Model evaluation",
+          "Speculative decoding"
+        ]
+      }
+    </script>
     <title>Zhiyuan (Mark) Ma — Post-Training &amp; Alignment</title>
     <link rel="stylesheet" href="styles.css" />
     <script defer src="portfolio.js"></script>
@@ -63,8 +93,8 @@
           <p class="hero-secondary">
             I work from synthetic benchmark design and curation through SFT,
             reinforcement learning, evaluation and compute-efficient training.
-            My independent research asks what coding models actually learn and
-            how we can make training and inference more reliable.
+            My independent work studies teacher choice in distillation and
+            speculative decoding for hybrid language models.
           </p>
           <div class="hero-actions">
             <a class="button primary" href="#research"
@@ -76,6 +106,9 @@
           <div class="social">
             <a href="https://linkedin.com/in/zhiyuanmatech">LinkedIn ↗</a
             ><a href="https://github.com/MaCoredroid">GitHub ↗</a
+            ><a href="https://github.com/zhiyuanma-agents">NeMo account ↗</a
+            ><a href="https://arxiv.org/a/ma_z_5">arXiv ↗</a
+            ><a href="https://orcid.org/0009-0007-4759-2532">ORCID ↗</a
             ><a href="artifacts.html">Public artifacts ↗</a
             ><a href="mailto:zhiyuanma0520@gmail.com">Email ↗</a>
           </div>
@@ -139,7 +172,7 @@
             Lower peak memory at 20k tokens/GPU in the reported 160k-token CP8
             run.
           </p>
-          <i>Public PR ↗</i></a
+          <i>Closed proposal ↗</i></a
         ><a href="https://arxiv.org/abs/2609.23900"
           ><span>Independent · LumoTree arXiv</span><strong>+7.7–11.8%</strong>
           <p>
@@ -387,14 +420,15 @@
                   streaming rollouts and resume behavior.
                 </p>
                 <p>
-                  Submitted 14 public contributions to NVIDIA NeMo RL and
-                  Automodel, including chunked log-probability autograd,
-                  configurable FSDP2 output dtype, wrapper-aware LoRA refit, and
-                  streaming rollout collection. In the public #4222 report, a
-                  context-parallel-8 160k-token run that repeatedly ran out of
-                  memory at the first step completed the step after the change,
-                  with roughly 15 GiB lower peak memory at 20k tokens per GPU.
-                  These submissions are public proposals with review histories.
+                  I use my second GitHub account, @zhiyuanma-agents, for NVIDIA
+                  NeMo RL and Automodel. My pull requests cover chunked
+                  log-probability autograd, configurable FSDP2 output dtype,
+                  wrapper-aware LoRA refit, and streaming rollout collection. In
+                  the public #4222 report, a context-parallel-8 160k-token run
+                  that repeatedly ran out of memory at the first step completed
+                  the step after the change, with roughly 15 GiB lower peak
+                  memory at 20k tokens per GPU. The linked reviews show the
+                  status of each proposal.
                 </p>
               </div>
             </details>
@@ -410,9 +444,12 @@
               ><a href="https://github.com/NVIDIA-NeMo/RL/pull/4259"
                 >LoRA refit correctness · #4259
                 <span aria-hidden="true">↗</span></a
+              ><a href="https://github.com/NVIDIA-NeMo/RL/pull/5930"
+                >Sequence rollout correction · #5930
+                <span aria-hidden="true">↗</span></a
               ><a
                 href="https://macoredroid.github.io/cv/artifacts.html#upstream"
-                >All 14 contributions <span aria-hidden="true">↗</span></a
+                >All NeMo proposals <span aria-hidden="true">↗</span></a
               >
             </div>
           </article>
@@ -704,7 +741,10 @@
               ><a href="https://arxiv.org/pdf/2609.23900"
                 >Paper PDF <span aria-hidden="true">↗</span></a
               ><a href="https://github.com/MaCoredroid/Lumo_FlyWheel"
-                >Lumo FlyWheel research and code
+                >Related experiments <span aria-hidden="true">↗</span></a
+              ><a
+                href="https://github.com/vllm-project/vllm/issues/54080#issuecomment-5626620604"
+                >My design note on vLLM RFC #54080
                 <span aria-hidden="true">↗</span></a
               >
             </div>

@@ -1,0 +1,24 @@
+# Zhiyuan Ma (Mark Ma)
+
+> Software engineer at Scale AI working on LLM post-training and evaluation. My independent research covers distillation and inference for hybrid language models.
+
+## Identity
+
+- [Homepage](https://macoredroid.github.io/cv/)
+- [ORCID](https://orcid.org/0009-0007-4759-2532)
+- [arXiv author page](https://arxiv.org/a/ma_z_5)
+- [LinkedIn](https://www.linkedin.com/in/zhiyuanmatech/)
+- [Main GitHub account](https://github.com/MaCoredroid)
+- [My second GitHub account for NeMo submissions](https://github.com/zhiyuanma-agents)
+
+## Selected research
+
+- [Proximity over Strength in On-Policy Distillation](https://arxiv.org/abs/2611.38593): Sole-author preprint on teacher swaps in code and math.
+- [LumoTree](https://arxiv.org/abs/2609.23900): Sole-author preprint. Two fixed-request replay sets showed 7.7% and 11.8% higher decoding rates than native MTP-5. The live-agent study took longer.
+- [Build Once, Ask Many](https://labs.scale.com/papers/build-once-ask-many-how-a-small-model-beat-afrontier-model-at-1of-the-cost): First-author Scale Labs paper on document question answering.
+
+## Engineering
+
+- [NeMo RL and Automodel pull requests](https://macoredroid.github.io/cv/artifacts.html#upstream): Proposed changes and links to current review status.
+- [GDN tree verification](https://github.com/vllm-project/vllm/issues/54080#issuecomment-5626620604): My design comment on the TreeWY RFC.
+- [Lumo FlyWheel](https://github.com/MaCoredroid/Lumo_FlyWheel): Related inference experiments and kernels.

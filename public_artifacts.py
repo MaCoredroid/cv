@@ -42,6 +42,7 @@ PR_ITEMS = [
     (4423, 'Verify optimizer state restoration on resume'),
 ]
 PR_ARTIFACTS = [(f'NeMo RL #{number} · {title}', f'https://github.com/NVIDIA-NeMo/RL/pull/{number}', 'Public pull request · closed') for number,title in PR_ITEMS]
+PR_ARTIFACTS.insert(0, ('NeMo RL #5930 · Length-normalized sequence rollout correction', 'https://github.com/NVIDIA-NeMo/RL/pull/5930', 'Public pull request · see live review'))
 PR_ARTIFACTS += [('Automodel #4120 · Restore TE FusedAdam optimizer state', 'https://github.com/NVIDIA-NeMo/Automodel/pull/4120', 'Public pull request · closed'), ('All public upstream PRs', PR_SEARCH, 'GitHub search · author zhiyuanma-agents')]
 
 ESSAY_TITLES = [
@@ -66,6 +67,7 @@ CI_ARTIFACTS += [(f'Part {i} · {title}', CI if i == 1 else CI+f'part-{i}/', 'In
 
 FLY_ARTIFACTS = [
     ('LumoTree: Path-Parallel Speculative Verification for Hybrid Language Models', LUMOTREE, 'arXiv · sole-author preprint · v3, Oct 2026'),
+    ('My design note on vLLM RFC #54080 · Tree verification and accepted state for GDN hybrids', 'https://github.com/vllm-project/vllm/issues/54080#issuecomment-5626620604', 'GitHub · discussion comment by MaCoredroid'),
     ('LumoTree paper PDF', LUMOTREE_PDF, 'arXiv · PDF'),
     ('Vol. I · Harness-coupled speculative decoding', FLY, 'Independent research essay'),
     ('Vol. II · The Gated-DeltaNet wall', FLY+'round-f.html', 'Independent research essay'),
@@ -109,7 +111,7 @@ PROJECT_ARTIFACTS = [
 
 GROUPS = [
     ('scale', 'Model post-training & alignment', 'Official public papers and team evaluation results from Scale and NVIDIA.', SCALE_ARTIFACTS),
-    ('upstream', 'Training systems contributions', 'Fourteen publicly submitted framework pull requests. Each link preserves its review and merge history.', PR_ARTIFACTS),
+    ('upstream', 'Training systems contributions', 'I submit NeMo proposals as zhiyuanma-agents. Each pull request links to the code and review history.', PR_ARTIFACTS),
     ('training', 'Coding-model post-training & distillation', 'Preprint, source repository and thirteen illustrated essays on reward design, teachers and agent learning.', CI_ARTIFACTS),
     ('inference', 'Inference & GPU systems', 'LumoTree arXiv preprint, seven research volumes, implementation, kernels and benchmark artifacts.', FLY_ARTIFACTS),
     ('interpretability', 'Model interpretability & steering', 'Research essay, implementation, reproduction instructions and evaluation artifacts.', JLENS_ARTIFACTS),
