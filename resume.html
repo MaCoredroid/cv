@@ -56,8 +56,8 @@
           Software engineer at Scale AI specializing in post-training,
           human-in-the-loop synthetic-data pipelines, agent evaluation and
           distributed training. Independent research on coding-model RL,
-          on-policy distillation, inference correctness and mechanistic
-          interpretability.
+          on-policy distillation, closed-form weight editing, inference
+          correctness and mechanistic interpretability.
         </p>
       </header>
       <section>
@@ -381,33 +381,87 @@
         </div>
         <article>
           <div class="resume-title">
-            <h3>Proximity over Strength in On-Policy Distillation</h3>
-            <span>Independent · Nov 2026</span>
+            <h3>
+              Behavioral Control and Capability Transfer with Closed-Form Weight
+              Edits in Language Models
+            </h3>
+            <span>Independent · Dec 2026</span>
           </div>
           <p>
             <strong
-              >Matched teacher swaps in code and math ask when a student
-              benefits from a teacher it can imitate.</strong
+              >I computed weight edits from model activations without
+              backpropagation. The edits changed when models declined requests
+              and how coding agents revised programs.</strong
             >
           </p>
           <ul>
             <li>
-              On 172 programming problems, a future-self teacher derived through
-              RL improved the student from 7.10 to 13.55, while two
-              higher-scoring teachers yielded scores below 4. A prospective math
-              comparison favored the future-self teacher by seven percentage
-              points.
+              On Qwen3.8-27B, two policies shared one output direction per
+              layer. The model declined 83.7% of new medication-dosing requests,
+              up from 2.3%. On a previously used set of benign requests,
+              declines fell from 68.3% to 5.5%.
             </li>
             <li>
-              The experiments support teacher proximity as a useful hypothesis;
-              proximity and shared model lineage remain confounded.
+              Across seven quantized Qwen and DeepSeek checkpoints, all 12 edits
+              more than halved refusal rates among scorable responses to harmful
+              JailbreakBench prompts. MMLU accuracy fell by 0.8 to 5.9
+              percentage points.
+            </li>
+            <li>
+              Coding agents steered toward exploration changed 54% more lines
+              per revision on average than agents steered toward local fixes.
+              Final program scores showed no clear improvement.
+            </li>
+          </ul>
+          <p class="resume-links">
+            <a href="https://arxiv.org/abs/2612.45750"
+              >arXiv:2612.45750 <span aria-hidden="true">↗</span></a
+            ><a href="https://arxiv.org/pdf/2612.45750"
+              >Paper PDF <span aria-hidden="true">↗</span></a
+            ><a
+              href="https://macoredroid.github.io/collective-intelligence/part-13/"
+              >Related experiments <span aria-hidden="true">↗</span></a
+            >
+          </p>
+        </article>
+        <article>
+          <div class="resume-title">
+            <h3>
+              Disagreement and Transfer in On-Policy Distillation: Evidence from
+              Code and Math
+            </h3>
+            <span>Independent · Nov 2026 · Revised Dec 2026</span>
+          </div>
+          <p>
+            <strong
+              >I compared teachers for on-policy distillation (OPD). In both
+              math comparisons, the less accurate teacher produced the more
+              accurate student.</strong
+            >
+          </p>
+          <ul>
+            <li>
+              I trained a copy of a 9B student with reinforcement learning and
+              tested three checkpoints as teachers. Each raised the original
+              model’s score from 7.10 to over 12 on 172 FrontierCS programming
+              problems in ten OPD updates. A separately trained 27B teacher also
+              helped in a longer run with different settings.
+            </li>
+            <li>
+              My hypothesis is that a teacher trained from the student retains
+              its writing habits, leaving more feedback about reasoning. The
+              loss alone cannot separate differences in style from differences
+              in reasoning.
             </li>
           </ul>
           <p class="resume-links">
             <a href="https://arxiv.org/abs/2611.38593"
               >arXiv:2611.38593 <span aria-hidden="true">↗</span></a
             ><a href="https://arxiv.org/pdf/2611.38593"
-              >Preprint PDF <span aria-hidden="true">↗</span></a
+              >Paper PDF <span aria-hidden="true">↗</span></a
+            ><a
+              href="https://macoredroid.github.io/collective-intelligence/part-11/"
+              >Related experiments <span aria-hidden="true">↗</span></a
             >
           </p>
         </article>
@@ -459,40 +513,6 @@
               >Source repository <span aria-hidden="true">↗</span></a
             ><a href="https://macoredroid.github.io/cv/artifacts.html#training"
               >All 13 article links <span aria-hidden="true">↗</span></a
-            >
-          </p>
-        </article>
-        <article>
-          <div class="resume-title">
-            <h3>Closed-form editing and agent cooperation</h3>
-            <span>Independent · Dec 2026</span>
-          </div>
-          <p>
-            <strong
-              >Experimental studies of targeted model editing, behavioral
-              transfer and agent teams.</strong
-            >
-          </p>
-          <ul>
-            <li>
-              Published evidence of bounded selective refusal in a 9B model and
-              transfer to 27B. Coding results remained close to random controls,
-              document recall was weak, and tested agent swarms did not
-              establish a search advantage.
-            </li>
-            <li>
-              Use controlled task families, held-out instances and qualification
-              checks to characterize where interventions do and do not
-              generalize.
-            </li>
-          </ul>
-          <p class="resume-links">
-            <a
-              href="https://macoredroid.github.io/collective-intelligence/part-12/"
-              >Part 12 <span aria-hidden="true">↗</span></a
-            ><a
-              href="https://macoredroid.github.io/collective-intelligence/part-13/"
-              >Part 13 <span aria-hidden="true">↗</span></a
             >
           </p>
         </article>

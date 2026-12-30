@@ -158,6 +158,10 @@ a:hover {
   }
   .resume h2 {
     font-size: 19pt;
+    break-after: avoid;
+  }
+  .resume-subtitle {
+    break-after: avoid;
   }
   .resume h3 {
     font-size: 12pt;

@@ -10,7 +10,12 @@ SAFETY = 'https://scale.com/blog/hardening-nemotron-at-the-model-layer'
 COLLABORATION = 'https://scale.com/blog/scale-partners-with-nvidia'
 NVIDIA = 'https://blogs.nvidia.com/blog/nemotron-3-5-super-vl/'
 GTC = 'https://scale.com/blog/scale-at-gtc-dc'
+OPD_TITLE = 'Disagreement and Transfer in On-Policy Distillation: Evidence from Code and Math'
 OPD = 'https://arxiv.org/abs/2611.38593'
+OPD_PDF = 'https://arxiv.org/pdf/2611.38593'
+EDITS_TITLE = 'Behavioral Control and Capability Transfer with Closed-Form Weight Edits in Language Models'
+EDITS = 'https://arxiv.org/abs/2612.45750'
+EDITS_PDF = 'https://arxiv.org/pdf/2612.45750'
 LUMOTREE = 'https://arxiv.org/abs/2609.23900'
 LUMOTREE_PDF = 'https://arxiv.org/pdf/2609.23900'
 GDN_PDF = GH + 'Lumo_FlyWheel/blob/main/papers/gdn-tree-scan-mlsys/main.pdf'
@@ -60,8 +65,10 @@ ESSAY_TITLES = [
     'Teaching the Ending First',
     'What Can Small Weight Edits Teach a Model?',
 ]
-CI_ARTIFACTS = [('Proximity over Strength in On-Policy Distillation', OPD, 'arXiv · first-author preprint'),
-                ('On-policy distillation preprint PDF', 'https://arxiv.org/pdf/2611.38593', 'arXiv · PDF'),
+CI_ARTIFACTS = [(EDITS_TITLE, EDITS, 'arXiv:2612.45750 · Sole-author preprint · Dec 2026'),
+                ('Closed-form weight edits PDF', EDITS_PDF, 'arXiv · PDF'),
+                (OPD_TITLE, OPD, 'arXiv:2611.38593 · Sole-author preprint · v2, Dec 2026'),
+                ('On-policy distillation PDF', OPD_PDF, 'arXiv · PDF'),
                 ('Collective intelligence source repository', GH+'collective-intelligence', 'GitHub · published research series')]
 CI_ARTIFACTS += [(f'Part {i} · {title}', CI if i == 1 else CI+f'part-{i}/', 'Independent research essay') for i,title in enumerate(ESSAY_TITLES,1)]
 
@@ -112,7 +119,7 @@ PROJECT_ARTIFACTS = [
 GROUPS = [
     ('scale', 'Model post-training & alignment', 'Official public papers and team evaluation results from Scale and NVIDIA.', SCALE_ARTIFACTS),
     ('upstream', 'Training systems contributions', 'I submit NeMo proposals as zhiyuanma-agents. Each pull request links to the code and review history.', PR_ARTIFACTS),
-    ('training', 'Coding-model post-training & distillation', 'Preprint, source repository and thirteen illustrated essays on reward design, teachers and agent learning.', CI_ARTIFACTS),
+    ('training', 'Post-training & weight editing', 'Two preprints and a series of thirteen essays on coding models, distillation, reward design and agent behavior.', CI_ARTIFACTS),
     ('inference', 'Inference & GPU systems', 'LumoTree arXiv preprint, seven research volumes, implementation, kernels and benchmark artifacts.', FLY_ARTIFACTS),
     ('interpretability', 'Model interpretability & steering', 'Research essay, implementation, reproduction instructions and evaluation artifacts.', JLENS_ARTIFACTS),
     ('projects', 'Additional public ML engineering', 'Open-source projects, research plans and product websites.', PROJECT_ARTIFACTS),
